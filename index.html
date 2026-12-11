@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT Grade 5 - Lesson 6 Interactive Exam | أ/ أحمد مشحوت</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js for Subtle Feedback Sounds -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 45%, #064e3b 100%);
+            min-height: 100vh;
+        }
+        .ar-text {
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+        }
+        /* MS Excel Window Simulation Styling */
+        .excel-window {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            border: 2px solid #107c41;
+            box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.25);
+            user-select: none;
+        }
+        .excel-titlebar {
+            background-color: #107c41;
+        }
+        .excel-tab {
+            transition: all 0.15s ease;
+            border-bottom: 3px solid transparent;
+        }
+        .excel-tab.active {
+            color: #107c41;
+            font-weight: 700;
+            border-bottom: 3px solid #107c41;
+            background-color: #f3f2f1;
+        }
+        .excel-cell {
+            border-right: 1px solid #d4d4d4;
+            border-bottom: 1px solid #d4d4d4;
+            height: 36px;
+            transition: background-color 0.15s ease;
+        }
+        .excel-cell.selected {
+            outline: 2px solid #107c41;
+            outline-offset: -2px;
+            background-color: #e8f5e9 !important;
+            z-index: 10;
+        }
+        .excel-header {
+            background-color: #f8f9fa;
+            border-right: 1px solid #c8c6c4;
+            border-bottom: 1px solid #c8c6c4;
+            color: #323130;
+            font-weight: 700;
+        }
+        @keyframes pulse-border {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 124, 65, 0.65); }
+            50% { box-shadow: 0 0 0 6px rgba(16, 124, 65, 0); }
+        }
+        .hint-pulse {
+            animation: pulse-border 2s infinite;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-14">
+
+    <!-- ==================== Header ==================== -->
+    <header class="bg-slate-900/95 backdrop-blur-md border-b border-emerald-500/30 text-white sticky top-0 z-50 shadow-xl">
+        <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white text-xl shadow-lg shrink-0">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                            Primary 5 • Unit 1 • Lesson 6
+                        </span>
+                        <span class="ar-text text-xs text-slate-300 font-bold">الصف الخامس الابتدائي</span>
+                    </div>
+                    <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-white mt-0.5">
+                        Information Sharing & MS Excel Interactive Exam
+                    </h1>
+                </div>
+            </div>
+
+            <div class="bg-slate-800/90 border border-slate-700 px-3.5 py-1.5 rounded-xl text-right ml-auto sm:ml-0">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Prepared By</p>
+                <p class="ar-text text-xs sm:text-sm font-extrabold text-emerald-400">
+                    أ/ أحمد مشحوت <i class="fa-solid fa-chalkboard-user ml-1"></i>
+                </p>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="bg-slate-950/80 border-t border-slate-800">
+            <div class="max-w-5xl mx-auto px-4 py-2 flex items-center justify-between gap-4 text-xs">
+                <span class="font-semibold text-slate-300 whitespace-nowrap">
+                    <i class="fa-solid fa-bars-progress text-emerald-400 mr-1.5"></i> Progress:
+                </span>
+                <div class="flex-1 bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <span class="font-extrabold text-emerald-400 whitespace-nowrap">
+                    <span id="completed-count">0</span> / 12
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Custom Message Toast (No alert()) -->
+    <div id="custom-toast" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 hidden sm:max-w-md bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl border-l-4 border-emerald-400 flex items-center gap-3 fade-in">
+        <i id="toast-icon" class="fa-solid fa-circle-info text-emerald-400 text-xl shrink-0"></i>
+        <div>
+            <p id="toast-en" class="text-xs sm:text-sm font-bold"></p>
+            <p id="toast-ar" class="ar-text text-xs text-slate-300 mt-0.5"></p>
+        </div>
+    </div>
+
+    <!-- ==================== Main Exam Container ==================== -->
+    <main id="exam-container" class="max-w-4xl mx-auto px-4 mt-6 space-y-6">
+
+        <!-- Student Info Card -->
+        <section id="student-info-card" class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden fade-in">
+            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-900 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-user-graduate text-emerald-400 text-lg"></i>
+                    <div>
+                        <h2 class="font-extrabold text-base sm:text-lg">Student Information</h2>
+                        <p class="ar-text text-xs text-emerald-200 font-semibold">بيانات الطالب (مطلوبة لتسجيل الدرجة)</p>
+                    </div>
+                </div>
+                <span class="bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-3 py-1 rounded-full text-xs font-extrabold">
+                    Total: 14 Marks
+                </span>
+            </div>
+
+            <div class="p-5 sm:p-6">
+                <!-- Marks Breakdown -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5 text-center">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-2.5">
+                        <span class="block text-[11px] font-bold text-slate-600">True / False</span>
+                        <span class="text-sm font-extrabold text-slate-900">5 Marks</span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-2.5">
+                        <span class="block text-[11px] font-bold text-slate-600">Multiple Choice</span>
+                        <span class="text-sm font-extrabold text-slate-900">5 Marks</span>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-2.5">
+                        <span class="block text-[11px] font-bold text-emerald-800">Excel Task 1 (Sum)</span>
+                        <span class="text-sm font-extrabold text-emerald-700">2 Marks</span>
+                    </div>
+                    <div class="bg-teal-50 border border-teal-200 rounded-2xl p-2.5">
+                        <span class="block text-[11px] font-bold text-teal-800">Excel Task 2 (Sort)</span>
+                        <span class="text-sm font-extrabold text-teal-700">2 Marks</span>
+                    </div>
+                </div>
+
+                <!-- Inputs -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="student-name" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+                            Student Name <span class="ar-text text-slate-500 font-semibold">(اسم الطالب)</span> <span class="text-rose-600">*</span>
+                        </label>
+                        <input type="text" id="student-name" placeholder="Enter your full name / اكتب اسمك..."
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 outline-none transition font-semibold text-slate-800">
+                    </div>
+
+                    <div>
+                        <label for="student-class" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+                            Class / Group <span class="ar-text text-slate-500 font-semibold">(الفصل)</span> <span class="text-rose-600">*</span>
+                        </label>
+                        <input type="text" id="student-class" placeholder="e.g. 5/1 or 5/2"
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 outline-none transition font-semibold text-slate-800">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== Section 1: True or False (5 Marks) ==================== -->
+        <section class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden fade-in">
+            <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="bg-emerald-500 text-slate-950 w-8 h-8 rounded-xl flex items-center justify-center font-black">1</span>
+                    <div>
+                        <h2 class="font-extrabold text-base sm:text-lg">Put (✓) True or (✗) False</h2>
+                        <p class="ar-text text-xs text-slate-300 font-semibold">ضع علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة الخاطئة</p>
+                    </div>
+                </div>
+                <span class="bg-white/10 px-3 py-1 rounded-full text-xs font-bold text-emerald-300">5 Marks</span>
+            </div>
+
+            <div id="tf-questions-container" class="p-5 sm:p-6 divide-y divide-slate-100 space-y-5"></div>
+        </section>
+
+        <!-- ==================== Section 2: Multiple Choice (5 Marks) ==================== -->
+        <section class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden fade-in">
+            <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="bg-emerald-500 text-slate-950 w-8 h-8 rounded-xl flex items-center justify-center font-black">2</span>
+                    <div>
+                        <h2 class="font-extrabold text-base sm:text-lg">Choose the Correct Answer</h2>
+                        <p class="ar-text text-xs text-slate-300 font-semibold">اختر الإجابة الصحيحة مما يلي</p>
+                    </div>
+                </div>
+                <span class="bg-white/10 px-3 py-1 rounded-full text-xs font-bold text-emerald-300">5 Marks</span>
+            </div>
+
+            <div id="mcq-questions-container" class="p-5 sm:p-6 divide-y divide-slate-100 space-y-6"></div>
+        </section>
+
+        <!-- ==================== Section 3: Practical Task 1 Card (2 Marks) ==================== -->
+        <section id="practical-task1-card" class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden fade-in">
+            <div class="bg-gradient-to-r from-slate-900 to-emerald-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="bg-emerald-500 text-slate-950 w-8 h-8 rounded-xl flex items-center justify-center font-black">3</span>
+                    <div>
+                        <h2 class="font-extrabold text-base sm:text-lg">Practical Task 1: Adding Two Cells in MS Excel</h2>
+                        <p class="ar-text text-xs text-emerald-200 font-semibold">التطبيق العملي الأول: جمع خليتين باستخدام صيغة في برنامج Excel</p>
+                    </div>
+                </div>
+                <span id="task1-badge" class="bg-white/10 px-3 py-1 rounded-full text-xs font-bold text-amber-300">
+                    <i class="fa-regular fa-clock mr-1"></i> Pending (2 Marks)
+                </span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+                <!-- Task 1 Instructions (English + Arabic) -->
+                <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 space-y-1.5">
+                    <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
+                        Click on cell <span class="font-mono bg-amber-200 px-1.5 py-0.5 rounded text-slate-900">D3</span>, type the addition formula <span class="font-mono bg-white border border-emerald-300 text-emerald-800 px-1.5 py-0.5 rounded">=D1+D2</span> in the formula bar (<span class="font-serif italic font-bold">fx</span>) or inside the cell, then press <strong>Enter</strong> (or click <strong>Apply</strong>) to add <span class="font-mono text-blue-700">D1</span> (15) and <span class="font-mono text-blue-700">D2</span> (20).
+                    </p>
+                    <p class="ar-text text-xs sm:text-sm text-slate-700 font-bold leading-relaxed border-t border-emerald-200/70 pt-2">
+                        اضغط على الخلية <span class="font-mono bg-amber-200 px-1.5 py-0.5 rounded">D3</span>، ثم اكتب صيغة الجمع <span class="font-mono bg-white border border-emerald-300 text-emerald-800 px-1.5 py-0.5 rounded">=D1+D2</span> في شريط الصيغة (<span class="font-serif italic font-bold">fx</span>) أو داخل الخلية واضغط <strong>Enter</strong> (أو زر <strong>Apply</strong>) لجمع الخليتين <span class="font-mono text-blue-700">D1</span> و <span class="font-mono text-blue-700">D2</span>.
+                    </p>
+                </div>
+
+                <!-- Dedicated MS Excel Simulation Window #1 -->
+                <div class="excel-window rounded-2xl overflow-hidden bg-white">
+                    <!-- Titlebar -->
+                    <div class="excel-titlebar text-white px-3.5 py-2 flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-file-excel text-sm"></i>
+                            <span class="font-bold">Book1 - Excel</span>
+                        </div>
+                        <span class="text-[11px] text-emerald-100">AutoSave On</span>
+                    </div>
+
+                    <!-- Ribbon Tabs -->
+                    <div class="bg-white border-b border-slate-200 px-2 flex items-center gap-1 text-xs overflow-x-auto">
+                        <span class="px-2.5 py-1.5 bg-[#107c41] text-white font-bold rounded-t-sm">File</span>
+                        <span class="excel-tab active px-2.5 py-1.5">Home</span>
+                        <span class="excel-tab px-2.5 py-1.5 text-slate-600">Insert</span>
+                        <span class="excel-tab px-2.5 py-1.5 text-slate-600">Page Layout</span>
+                        <span class="excel-tab px-2.5 py-1.5 text-slate-600">Formulas</span>
+                        <span class="excel-tab px-2.5 py-1.5 text-slate-600">Data</span>
+                    </div>
+
+                    <!-- Ribbon Mini Bar -->
+                    <div class="bg-[#f3f2f1] px-3 py-1.5 border-b border-slate-200 flex items-center gap-3 text-[11px] text-slate-600 overflow-x-auto">
+                        <span class="px-2 py-0.5 bg-white border border-slate-200 rounded font-semibold">Calibri • 11</span>
+                        <span class="px-2 py-0.5 bg-white border border-slate-200 rounded font-bold">B</span>
+                        <span class="px-2 py-0.5 bg-white border border-slate-200 rounded italic">I</span>
+                        <span class="px-2 py-0.5 bg-white border border-slate-200 rounded underline">U</span>
+                        <span class="text-emerald-800 font-bold ml-auto">Formula Task: =D1+D2</span>
+                    </div>
+
+                    <!-- Formula Bar -->
+                    <div class="bg-[#f8f9fa] px-2.5 py-2 border-b border-slate-300 flex items-center gap-2">
+                        <div id="excel1-name-box" class="bg-white border border-slate-300 px-2.5 py-1 text-xs font-mono font-extrabold text-slate-800 w-14 text-center rounded">
+                            D3
+                        </div>
+                        <div class="text-slate-500 font-serif italic font-bold px-1 text-sm select-none">fx</div>
+                        <input type="text" id="excel1-formula-bar" placeholder="Type =D1+D2 here..."
+                            class="flex-1 bg-white border border-slate-300 focus:border-[#107c41] px-2.5 py-1 text-xs sm:text-sm font-mono outline-none rounded"
+                            oninput="syncExcel1BarToCell(this.value)"
+                            onkeydown="if(event.key==='Enter') evaluateTask1()">
+                        <button type="button" onclick="evaluateTask1()"
+                            class="bg-[#107c41] hover:bg-[#0b5c30] text-white text-xs font-bold px-3.5 py-1.5 rounded transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-check"></i>
+                            <span>Apply</span>
+                        </button>
+                    </div>
+
+                    <!-- Spreadsheet Grid (Columns A, B, C, D & Rows 1..4) -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse text-xs sm:text-sm min-w-[380px]">
+                            <thead>
+                                <tr>
+                                    <th class="excel-header w-10 py-1.5 text-center"></th>
+                                    <th class="excel-header w-[22%] py-1.5 text-center">A</th>
+                                    <th class="excel-header w-[22%] py-1.5 text-center">B</th>
+                                    <th class="excel-header w-[28%] py-1.5 text-center">C</th>
+                                    <th class="excel-header w-[28%] py-1.5 text-center">D</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="excel-header text-center">1</td>
+                                    <td onclick="selectExcel1Cell('A1')" id="e1-A1" class="excel-cell px-2.5 py-1.5 bg-white cursor-pointer"></td>
+                                    <td onclick="selectExcel1Cell('B1')" id="e1-B1" class="excel-cell px-2.5 py-1.5 bg-white cursor-pointer"></td>
+                                    <td onclick="selectExcel1Cell('C1')" id="e1-C1" class="excel-cell px-2.5 py-1.5 bg-slate-50 font-semibold text-slate-700 cursor-pointer">Math</td>
+                                    <td onclick="selectExcel1Cell('D1')" id="e1-D1" class="excel-cell px-2.5 py-1.5 bg-white font-mono font-bold text-blue-700 text-right cursor-pointer">15</td>
+                                </tr>
+                                <tr>
+                                    <td class="excel-header text-center">2</td>
+                                    <td onclick="selectExcel1Cell('A2')" id="e1-A2" class="excel-cell px-2.5 py-1.5 bg-white cursor-pointer"></td>
+                                    <td onclick="selectExcel1Cell('B2')" id="e1-B2" class="excel-cell px-2.5 py-1.5 bg-white cursor-pointer"></td>
+                                    <td onclick="selectExcel1Cell('C2')" id="e1-C2" class="excel-cell px-2.5 py-1.5 bg-slate-50 font-semibold text-slate-700 cursor-pointer">ICT</td>
+                                    <td onclick="selectExcel1Cell('D2')" id="e1-D2" class="excel-cell px-2.5 py-1.5 bg-white font-mono font-bold text-blue-700 text-right cursor-pointer">20</td>
+                                </tr>
+                                <tr>
+                                    <td class="excel-header text-center">3</td>
+                                    <td onclick="selectExcel1Cell('A3')" id="e1-A3" class="excel-cell px-2.5 py-1.5 bg-white cursor-pointer"></td>
+                                    <td onclick="selectExcel1Cell('B3')" id="e1-B3" class="excel-cell px-2.5 py-1.5 bg-white cursor-pointer"></td>
+                                    <td onclick="selectExcel1Cell('C3')" id="e1-C3" class="excel-cell px-2.5 py-1.5 bg-slate-100 font-extrabold text-slate-900 cursor-pointer">Total</td>
+                                    <td onclick="selectExcel1Cell('D3')" id="e1-D3" class="excel-cell selected px-2 py-1 bg-amber-50/80 hint-pulse cursor-pointer">
+                                        <div id="e1-D3-result" class="hidden text-right font-mono font-extrabold text-emerald-700 text-base">35</div>
+                                        <input type="text" id="e1-D3-input" placeholder="=D1+D2"
+                                            class="w-full h-full bg-transparent text-right font-mono font-bold text-slate-900 outline-none text-xs sm:text-sm"
+                                            onfocus="selectExcel1Cell('D3')"
+                                            oninput="syncExcel1CellToBar(this.value)"
+                                            onkeydown="if(event.key==='Enter') evaluateTask1()">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="excel-header text-center">4</td>
+                                    <td onclick="selectExcel1Cell('A4')" id="e1-A4" class="excel-cell px-2.5 py-1.5 bg-white cursor-pointer"></td>
+                                    <td onclick="selectExcel1Cell('B4')" id="e1-B4" class="excel-cell px-2.5 py-1.5 bg-white cursor-pointer"></td>
+                                    <td onclick="selectExcel1Cell('C4')" id="e1-C4" class="excel-cell px-2.5 py-1.5 bg-white cursor-pointer"></td>
+                                    <td onclick="selectExcel1Cell('D4')" id="e1-D4" class="excel-cell px-2.5 py-1.5 bg-white cursor-pointer"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Task 1 Status & Independent Reset Button -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div id="task1-status" class="text-xs font-bold text-slate-600">
+                        <i class="fa-solid fa-circle-info text-emerald-600 mr-1"></i> Type <span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">=D1+D2</span> in cell D3 and press Enter or Apply.
+                    </div>
+                    <button type="button" onclick="resetTask1()"
+                        class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Reset Task 1</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== Section 4: Practical Task 2 Card (2 Marks) ==================== -->
+        <section id="practical-task2-card" class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden fade-in">
+            <div class="bg-gradient-to-r from-slate-900 to-teal-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="bg-emerald-500 text-slate-950 w-8 h-8 rounded-xl flex items-center justify-center font-black">4</span>
+                    <div>
+                        <h2 class="font-extrabold text-base sm:text-lg">Practical Task 2: Alphabetical Sorting in MS Excel</h2>
+                        <p class="ar-text text-xs text-teal-200 font-semibold">التطبيق العملي الثاني: ترتيب الأسماء ترتيباً أبجدياً عبر Data ثم Sort</p>
+                    </div>
+                </div>
+                <span id="task2-badge" class="bg-white/10 px-3 py-1 rounded-full text-xs font-bold text-amber-300">
+                    <i class="fa-regular fa-clock mr-1"></i> Pending (2 Marks)
+                </span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+                <!-- Task 2 Instructions (English + Arabic) -->
+                <div class="bg-teal-50/80 border border-teal-200 rounded-2xl p-4 space-y-1.5">
+                    <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
+                        Go to the Excel toolbar above, click on the <span class="font-mono bg-blue-100 text-blue-900 px-1.5 py-0.5 rounded">Data</span> tab, and then click on <span class="font-mono bg-emerald-100 text-emerald-900 px-1.5 py-0.5 rounded">Sort (A-Z)</span> to arrange the student names in Column A in alphabetical order.
+                    </p>
+                    <p class="ar-text text-xs sm:text-sm text-slate-700 font-bold leading-relaxed border-t border-teal-200/70 pt-2">
+                        اذهب إلى شريط الأدوات (Toolbar) بالأعلى، وانقر على علامة التبويب <span class="font-mono bg-blue-100 text-blue-900 px-1.5 py-0.5 rounded">Data</span>، ثم انقر على <span class="font-mono bg-emerald-100 text-emerald-900 px-1.5 py-0.5 rounded">Sort (A-Z)</span> لترتيب أسماء الطلاب في العمود A ترتيباً أبجدياً.
+                    </p>
+                </div>
+
+                <!-- Dedicated MS Excel Simulation Window #2 -->
+                <div class="excel-window rounded-2xl overflow-hidden bg-white">
+                    <!-- Titlebar -->
+                    <div class="excel-titlebar text-white px-3.5 py-2 flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-file-excel text-sm"></i>
+                            <span class="font-bold">Students_Names - Excel</span>
+                        </div>
+                        <span class="text-[11px] text-emerald-100">Saved</span>
+                    </div>
+
+                    <!-- Interactive Toolbar Tabs -->
+                    <div class="bg-white border-b border-slate-200 px-2 flex items-center gap-1 text-xs overflow-x-auto">
+                        <span class="px-2.5 py-1.5 bg-[#107c41] text-white font-bold rounded-t-sm">File</span>
+                        <button type="button" onclick="selectExcel2Tab('Home')" id="e2-tab-Home" class="excel-tab active px-2.5 py-1.5 cursor-pointer">Home</button>
+                        <button type="button" onclick="selectExcel2Tab('Insert')" id="e2-tab-Insert" class="excel-tab px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer">Insert</button>
+                        <button type="button" onclick="selectExcel2Tab('PageLayout')" id="e2-tab-PageLayout" class="excel-tab px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer">Page Layout</button>
+                        <button type="button" onclick="selectExcel2Tab('Formulas')" id="e2-tab-Formulas" class="excel-tab px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer">Formulas</button>
+                        <button type="button" onclick="selectExcel2Tab('Data')" id="e2-tab-Data" class="excel-tab px-2.5 py-1.5 text-slate-800 font-bold hover:bg-emerald-50 cursor-pointer hint-pulse">Data</button>
+                        <button type="button" onclick="selectExcel2Tab('Review')" id="e2-tab-Review" class="excel-tab px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer">Review</button>
+                        <button type="button" onclick="selectExcel2Tab('View')" id="e2-tab-View" class="excel-tab px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer">View</button>
+                    </div>
+
+                    <!-- Interactive Ribbon Panels -->
+                    <div class="bg-[#f3f2f1] px-3 py-2 border-b border-slate-300 min-h-[60px] flex items-center gap-3 overflow-x-auto">
+                        <!-- Home Ribbon -->
+                        <div id="e2-ribbon-Home" class="flex items-center gap-3 text-xs text-slate-600">
+                            <div class="flex flex-col items-center px-2.5 py-1 rounded bg-white/80 border border-slate-200">
+                                <i class="fa-solid fa-paste text-amber-600 text-sm mb-0.5"></i>
+                                <span class="text-[10px]">Paste</span>
+                            </div>
+                            <div class="flex items-center gap-2 px-2.5 py-1.5 rounded bg-white/80 border border-slate-200 font-bold text-slate-700">
+                                <span>B</span>
+                                <span class="italic">I</span>
+                                <span class="underline">U</span>
+                            </div>
+                            <span class="text-emerald-800 font-bold text-[11px] bg-emerald-100/80 px-2.5 py-1 rounded-lg">
+                                ← Click "Data" in the toolbar above
+                            </span>
+                        </div>
+
+                        <!-- Insert Ribbon -->
+                        <div id="e2-ribbon-Insert" class="hidden flex items-center gap-3 text-xs text-slate-600">
+                            <div class="flex flex-col items-center px-3 py-1 rounded bg-white/80 border border-slate-200">
+                                <i class="fa-solid fa-table text-blue-600 text-sm mb-0.5"></i>
+                                <span class="text-[10px]">Table</span>
+                            </div>
+                            <div class="flex flex-col items-center px-3 py-1 rounded bg-white/80 border border-slate-200">
+                                <i class="fa-solid fa-chart-column text-emerald-600 text-sm mb-0.5"></i>
+                                <span class="text-[10px]">Charts</span>
+                            </div>
+                        </div>
+
+                        <!-- Page Layout Ribbon -->
+                        <div id="e2-ribbon-PageLayout" class="hidden flex items-center gap-3 text-xs text-slate-600">
+                            <div class="flex flex-col items-center px-3 py-1 rounded bg-white/80 border border-slate-200">
+                                <i class="fa-solid fa-file-lines text-slate-600 text-sm mb-0.5"></i>
+                                <span class="text-[10px]">Margins</span>
+                            </div>
+                        </div>
+
+                        <!-- Formulas Ribbon -->
+                        <div id="e2-ribbon-Formulas" class="hidden flex items-center gap-3 text-xs text-slate-600">
+                            <div class="flex flex-col items-center px-3 py-1 rounded bg-white/80 border border-slate-200">
+                                <span class="font-serif italic font-bold text-emerald-700 text-sm">fx</span>
+                                <span class="text-[10px]">Insert Function</span>
+                            </div>
+                        </div>
+
+                        <!-- Data Ribbon (Contains Sort A-Z Button) -->
+                        <div id="e2-ribbon-Data" class="hidden flex items-center gap-3 text-xs">
+                            <div class="flex flex-col items-center px-2.5 py-1 rounded bg-white/70 border border-slate-200 text-slate-500">
+                                <i class="fa-solid fa-arrows-rotate text-sm mb-0.5"></i>
+                                <span class="text-[10px]">Refresh All</span>
+                            </div>
+                            <button type="button" onclick="executeTask2Sort()"
+                                class="flex items-center gap-2 px-4 py-1.5 rounded-lg bg-white hover:bg-emerald-50 border-2 border-[#107c41] text-[#107c41] font-extrabold shadow-sm transition transform active:scale-95 cursor-pointer hint-pulse">
+                                <i class="fa-solid fa-arrow-down-a-z text-lg text-blue-600"></i>
+                                <div class="text-left leading-tight">
+                                    <div class="text-xs font-extrabold">Sort (A-Z)</div>
+                                    <div class="text-[10px] text-slate-500 font-semibold">Alphabetical</div>
+                                </div>
+                            </button>
+                            <div class="flex flex-col items-center px-2.5 py-1 rounded bg-white/70 border border-slate-200 text-slate-500">
+                                <i class="fa-solid fa-filter text-sm mb-0.5"></i>
+                                <span class="text-[10px]">Filter</span>
+                            </div>
+                        </div>
+
+                        <!-- Review Ribbon -->
+                        <div id="e2-ribbon-Review" class="hidden flex items-center gap-3 text-xs text-slate-600">
+                            <div class="flex flex-col items-center px-3 py-1 rounded bg-white/80 border border-slate-200">
+                                <i class="fa-solid fa-spell-check text-blue-600 text-sm mb-0.5"></i>
+                                <span class="text-[10px]">Spelling</span>
+                            </div>
+                        </div>
+
+                        <!-- View Ribbon -->
+                        <div id="e2-ribbon-View" class="hidden flex items-center gap-3 text-xs text-slate-600">
+                            <div class="flex flex-col items-center px-3 py-1 rounded bg-white/80 border border-slate-200">
+                                <i class="fa-solid fa-magnifying-glass-plus text-slate-600 text-sm mb-0.5"></i>
+                                <span class="text-[10px]">Zoom</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Spreadsheet Grid (Columns A, B, C & Rows 1..6) -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse text-xs sm:text-sm min-w-[360px]">
+                            <thead>
+                                <tr>
+                                    <th class="excel-header w-10 py-1.5 text-center"></th>
+                                    <th class="excel-header w-[46%] py-1.5 text-center">A</th>
+                                    <th class="excel-header w-[30%] py-1.5 text-center">B</th>
+                                    <th class="excel-header w-[24%] py-1.5 text-center">C</th>
+                                </tr>
+                            </thead>
+                            <tbody id="excel2-grid-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Task 2 Status & Independent Reset Button -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div id="task2-status" class="text-xs font-bold text-slate-600">
+                        <i class="fa-solid fa-circle-info text-teal-600 mr-1"></i> Click <span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">Data</span> in the toolbar above, then click <span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">Sort (A-Z)</span>.
+                    </div>
+                    <button type="button" onclick="resetTask2()"
+                        class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Reset Task 2</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Submit Button -->
+        <div class="flex flex-col items-center justify-center pt-2 pb-6">
+            <button type="button" onclick="submitExam()"
+                class="w-full sm:w-auto min-w-[300px] bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold py-4 px-8 rounded-2xl shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5 transition flex items-center justify-center gap-3 text-base sm:text-lg cursor-pointer">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Submit Exam</span>
+                <span class="ar-text text-sm font-bold text-emerald-100">(تسليم الاختبار)</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- ==================== Result & Review Screen ==================== -->
+    <section id="result-screen" class="hidden max-w-4xl mx-auto px-4 mt-6 space-y-6 fade-in">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-slate-900 via-emerald-900 to-teal-800 p-6 sm:p-8 text-white text-center">
+                <div class="w-16 h-16 bg-white/15 backdrop-blur-md rounded-2xl flex items-center justify-center mx-auto mb-3 text-3xl text-emerald-300 shadow-lg">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold">Exam Submitted Successfully!</h2>
+                <p class="ar-text text-sm text-emerald-200 font-bold mt-1">تم تسليم الاختبار وتسجيل نتيجتك بنجاح</p>
+            </div>
+
+            <div class="p-6 sm:p-8 text-center">
+                <h3 id="res-student-name" class="text-2xl font-extrabold text-slate-900">Student Name</h3>
+                <p id="res-student-class" class="text-sm font-bold text-emerald-700 mt-0.5">Class</p>
+
+                <!-- Score Box -->
+                <div class="max-w-md mx-auto my-6 bg-slate-50 border-2 border-emerald-200 rounded-2xl p-5 shadow-inner">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Score</p>
+                    <div class="text-4xl sm:text-5xl font-black text-emerald-600 my-2">
+                        <span id="res-total-score">0</span> <span class="text-2xl text-slate-400">/ 14</span>
+                    </div>
+                    <p id="res-percentage" class="text-sm font-extrabold text-slate-700 mb-3"></p>
+
+                    <div class="grid grid-cols-3 gap-2 text-xs border-t border-slate-200 pt-3">
+                        <div class="bg-white p-2 rounded-xl border border-slate-200">
+                            <span class="block text-slate-500 font-semibold">Theory</span>
+                            <span id="res-theory-score" class="font-black text-slate-900 text-sm">0 / 10</span>
+                        </div>
+                        <div class="bg-white p-2 rounded-xl border border-slate-200">
+                            <span class="block text-slate-500 font-semibold">Excel Sum</span>
+                            <span id="res-task1-score" class="font-black text-emerald-700 text-sm">0 / 2</span>
+                        </div>
+                        <div class="bg-white p-2 rounded-xl border border-slate-200">
+                            <span class="block text-slate-500 font-semibold">Excel Sort</span>
+                            <span id="res-task2-score" class="font-black text-teal-700 text-sm">0 / 2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Form Sync Status -->
+                <div id="gform-status-box" class="max-w-lg mx-auto mb-6 text-xs sm:text-sm font-bold px-4 py-3 rounded-xl bg-blue-50 text-blue-800 border border-blue-200 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <span>Sending your score to Google Form...</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button type="button" onclick="document.getElementById('review-section').scrollIntoView({behavior:'smooth'})"
+                        class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition flex items-center gap-2 text-sm cursor-pointer">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Review Answers</span>
+                    </button>
+                    <button type="button" onclick="location.reload()"
+                        class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 px-6 rounded-xl transition flex items-center gap-2 text-sm cursor-pointer">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Retake Exam</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Answers Review -->
+        <div id="review-section" class="bg-white rounded-3xl shadow-xl border border-slate-200 p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+                <h3 class="font-extrabold text-lg text-slate-900">Detailed Answers Review</h3>
+                <span class="ar-text text-xs font-bold text-emerald-700">مراجعة الإجابات التفصيلية</span>
+            </div>
+            <div id="review-items-container" class="space-y-3"></div>
+        </div>
+    </section>
+
+    <script>
+        /* ============================================================================
+         * Google Form Integration Configuration
+         * ============================================================================ */
+        const GOOGLE_FORM_CONFIG = {
+            actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeDewkmhUngyntqfBweRiSZJGhFvXK-GxI80iNbb1Izh_aaUg/formResponse",
+            fields: {
+                studentName: "entry.151874635",
+                studentClass: "entry.1437957044",
+                totalScore: "entry.467006984"
+            }
+        };
+
+        /* ============================================================================
+         * Section 1: 5 True / False Questions (5 Marks)
+         * ============================================================================ */
+        const tfQuestions = [
+            {
+                id: "tf1",
+                en: "An intranet is a closed, safe network used in a school or home to share information with trusted people.",
+                ar: "الشبكة الداخلية (Intranet) هي شبكة مغلقة وآمنة تُستخدم في المدرسة أو المنزل لمشاركة المعلومات مع أشخاص نثق بهم.",
+                answer: true
+            },
+            {
+                id: "tf2",
+                en: "The Internet is more secure than an intranet because everyone on it is known and trusted.",
+                ar: "الإنترنت أكثر أماناً من الشبكة الداخلية لأن جميع من عليه معروفون وموثوقون.",
+                answer: false
+            },
+            {
+                id: "tf3",
+                en: "You should never share your personal information such as your full name, home address, or phone number on the Internet.",
+                ar: "يجب ألا تشارك أبداً معلوماتك الشخصية مثل اسمك بالكامل أو عنوان منزلك أو رقم هاتفك على الإنترنت.",
+                answer: true
+            },
+            {
+                id: "tf4",
+                en: 'To create a formula in MS Excel, you must first type the "=" sign in the selected cell.',
+                ar: 'لإنشاء صيغة أو معادلة في برنامج MS Excel، يجب أولاً كتابة علامة "=" في الخلية المحددة.',
+                answer: true
+            },
+            {
+                id: "tf5",
+                en: "In MS Excel, rows are labeled with letters (A, B, C) at the top, and columns are labeled with numbers (1, 2, 3) on the left.",
+                ar: "في برنامج MS Excel، تُسمى الصفوف بحروف في الأعلى، وتُسمى الأعمدة بأرقام على الجانب الأيسر.",
+                answer: false
+            }
+        ];
+
+        /* ============================================================================
+         * Section 2: 5 Multiple Choice Questions (5 Marks)
+         * ============================================================================ */
+        const mcqQuestions = [
+            {
+                id: "mcq1",
+                en: "Which of the following is an example of sharing information on an intranet?",
+                ar: "أي مما يلي يُعد مثالاً على مشاركة المعلومات عبر الشبكة الداخلية (Intranet)؟",
+                options: [
+                    { en: "Sharing a homework file with your teacher on the school network", ar: "مشاركة ملف واجب مع معلمك على شبكة المدرسة" },
+                    { en: "Posting a video on a public website for strangers", ar: "نشر فيديو على موقع عام للغرباء" },
+                    { en: "Sharing your home address on social media", ar: "مشاركة عنوان منزلك على وسائل التواصل" },
+                    { en: "Writing a public blog about space for the whole world", ar: "كتابة مدونة عامة عن الفضاء للعالم كله" }
+                ],
+                correctIndex: 0
+            },
+            {
+                id: "mcq2",
+                en: "To add the values of cells A1 and B1 in MS Excel, we write the formula:",
+                ar: "لجمع قيمتي الخليتين A1 و B1 في برنامج MS Excel، نكتب الصيغة:",
+                options: [
+                    { en: "= A1 + B1", ar: "تبدأ بعلامة = ثم جمع الخليتين" },
+                    { en: "A1 + B1 =", ar: "تنتهي بعلامة يساوي" },
+                    { en: "= A1 * B1", ar: "صيغة ضرب" },
+                    { en: "= A1 - B1", ar: "صيغة طرح" }
+                ],
+                correctIndex: 0
+            },
+            {
+                id: "mcq3",
+                en: "Which symbol is used for multiplication in MS Excel formulas?",
+                ar: "ما الرمز المستخدم لعملية الضرب في صيغ برنامج MS Excel؟",
+                options: [
+                    { en: "*", ar: "علامة النجمة" },
+                    { en: "/", ar: "علامة القسمة" },
+                    { en: "+", ar: "علامة الجمع" },
+                    { en: "#", ar: "علامة الشباك" }
+                ],
+                correctIndex: 0
+            },
+            {
+                id: "mcq4",
+                en: "In MS Excel, a cell is named using a combination of:",
+                ar: "في برنامج MS Excel، تتم تسمية الخلية باستخدام مزيج مكون من:",
+                options: [
+                    { en: "A letter and a number", ar: "حرف ورقم" },
+                    { en: "Two letters", ar: "حرفين" },
+                    { en: "Two numbers", ar: "رقمين" },
+                    { en: "A symbol and a word", ar: "رمز وكلمة" }
+                ],
+                correctIndex: 0
+            },
+            {
+                id: "mcq5",
+                en: 'To sort information in an alphabetical order in MS Excel, we go to the toolbar, click on "Data", and then click on:',
+                ar: 'لترتيب المعلومات ترتيباً أبجدياً في برنامج MS Excel، نذهب إلى شريط الأدوات، وننقر على "Data"، ثم ننقر على:',
+                options: [
+                    { en: "Sort", ar: "فرز" },
+                    { en: "File", ar: "ملف" },
+                    { en: "Insert", ar: "إدراج" },
+                    { en: "Format", ar: "تنسيق" }
+                ],
+                correctIndex: 0
+            }
+        ];
+
+        /* ============================================================================
+         * State Management (Separate States for Excel Task 1 & Excel Task 2)
+         * ============================================================================ */
+        const initialStudentsList = [
+            { name: "Omar", grade: "5/1" },
+            { name: "Ahmed", grade: "5/1" },
+            { name: "Ziad", grade: "5/1" },
+            { name: "Mariam", grade: "5/1" },
+            { name: "Layla", grade: "5/1" }
+        ];
+
+        const examState = {
+            tfAnswers: {},
+            mcqAnswers: {},
+            // Task 1 Independent State
+            excel1SelectedCell: "D3",
+            task1Solved: false,
+            task1Formula: "",
+            // Task 2 Independent State
+            task2Solved: false,
+            studentsRows: JSON.parse(JSON.stringify(initialStudentsList))
+        };
+
+        function playSound(type) {
+            try {
+                if (typeof Tone === 'undefined') return;
+                const synth = new Tone.Synth().toDestination();
+                if (type === 'success') {
+                    synth.triggerAttackRelease("C5", "16n");
+                    setTimeout(() => synth.triggerAttackRelease("E5", "16n"), 85);
+                    setTimeout(() => synth.triggerAttackRelease("G5", "8n"), 170);
+                } else if (type === 'click') {
+                    synth.triggerAttackRelease("A4", "32n");
+                } else if (type === 'error') {
+                    synth.triggerAttackRelease("E3", "8n");
+                }
+            } catch (e) {}
+        }
+
+        function showToast(enMsg, arMsg, isError = false) {
+            const toast = document.getElementById('custom-toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-en').textContent = enMsg;
+            document.getElementById('toast-ar').textContent = arMsg;
+
+            if (isError) {
+                toast.classList.remove('border-emerald-400');
+                toast.classList.add('border-rose-500');
+                icon.className = "fa-solid fa-circle-exclamation text-rose-400 text-xl shrink-0";
+            } else {
+                toast.classList.remove('border-rose-500');
+                toast.classList.add('border-emerald-400');
+                icon.className = "fa-solid fa-circle-check text-emerald-400 text-xl shrink-0";
+            }
+
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => toast.classList.add('hidden'), 3600);
+        }
+
+        window.onload = function () {
+            renderTFQuestions();
+            renderMCQQuestions();
+            renderExcel2Grid();
+            selectExcel1Cell('D3');
+        };
+
+        function renderTFQuestions() {
+            const container = document.getElementById('tf-questions-container');
+            container.innerHTML = tfQuestions.map((q, idx) => `
+                <div id="q-wrapper-${q.id}" class="pt-5 first:pt-0 scroll-mt-28 rounded-2xl transition">
+                    <div class="flex items-start gap-3">
+                        <span class="bg-slate-900 text-emerald-400 font-extrabold text-xs px-2.5 py-1.5 rounded-xl mt-0.5 shrink-0">Q${idx + 1}</span>
+                        <div class="flex-1">
+                            <p class="font-bold text-slate-900 text-sm sm:text-base leading-relaxed">${q.en}</p>
+                            <p class="ar-text text-xs sm:text-sm text-slate-600 font-bold mt-1.5 leading-relaxed">${q.ar}</p>
+
+                            <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-3 mt-3.5">
+                                <button type="button" onclick="chooseTF('${q.id}', true)" id="btn-${q.id}-true"
+                                    class="sm:min-w-[165px] py-3 px-4 rounded-xl border-2 border-slate-200 hover:border-emerald-500 font-extrabold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                                    <i class="fa-solid fa-check text-emerald-600"></i>
+                                    <span>True</span>
+                                    <span class="ar-text text-xs text-slate-500">(صح)</span>
+                                </button>
+                                <button type="button" onclick="chooseTF('${q.id}', false)" id="btn-${q.id}-false"
+                                    class="sm:min-w-[165px] py-3 px-4 rounded-xl border-2 border-slate-200 hover:border-rose-500 font-extrabold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                                    <i class="fa-solid fa-xmark text-rose-600"></i>
+                                    <span>False</span>
+                                    <span class="ar-text text-xs text-slate-500">(خطأ)</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderMCQQuestions() {
+            const container = document.getElementById('mcq-questions-container');
+            const letters = ['A', 'B', 'C', 'D'];
+            container.innerHTML = mcqQuestions.map((q, idx) => `
+                <div id="q-wrapper-${q.id}" class="pt-5 first:pt-0 scroll-mt-28 rounded-2xl transition">
+                    <div class="flex items-start gap-3">
+                        <span class="bg-slate-900 text-emerald-400 font-extrabold text-xs px-2.5 py-1.5 rounded-xl mt-0.5 shrink-0">Q${idx + 6}</span>
+                        <div class="flex-1">
+                            <p class="font-bold text-slate-900 text-sm sm:text-base leading-relaxed">${q.en}</p>
+                            <p class="ar-text text-xs sm:text-sm text-slate-600 font-bold mt-1.5 leading-relaxed">${q.ar}</p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3.5">
+                                ${q.options.map((opt, optIdx) => `
+                                    <button type="button" onclick="chooseMCQ('${q.id}', ${optIdx})" id="btn-${q.id}-${optIdx}"
+                                        class="w-full text-left p-3 rounded-xl border-2 border-slate-200 hover:border-emerald-500 transition flex items-center justify-between gap-2.5 cursor-pointer">
+                                        <div class="flex items-center gap-2.5">
+                                            <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-800 font-extrabold text-xs flex items-center justify-center shrink-0">${letters[optIdx]}</span>
+                                            <span class="font-bold text-xs sm:text-sm text-slate-800">${opt.en}</span>
+                                        </div>
+                                        <span class="ar-text text-[11px] sm:text-xs text-slate-500 font-bold shrink-0">${opt.ar}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function chooseTF(qId, val) {
+            playSound('click');
+            examState.tfAnswers[qId] = val;
+            document.getElementById(`q-wrapper-${qId}`).classList.remove('ring-2', 'ring-rose-400', 'bg-rose-50/40', 'p-3');
+
+            const trueBtn = document.getElementById(`btn-${qId}-true`);
+            const falseBtn = document.getElementById(`btn-${qId}-false`);
+
+            trueBtn.className = "sm:min-w-[165px] py-3 px-4 rounded-xl border-2 font-extrabold text-sm flex items-center justify-center gap-2 transition cursor-pointer " +
+                (val === true ? "border-emerald-600 bg-emerald-50 text-emerald-900 shadow-sm" : "border-slate-200 text-slate-700 hover:border-emerald-400");
+
+            falseBtn.className = "sm:min-w-[165px] py-3 px-4 rounded-xl border-2 font-extrabold text-sm flex items-center justify-center gap-2 transition cursor-pointer " +
+                (val === false ? "border-rose-600 bg-rose-50 text-rose-900 shadow-sm" : "border-slate-200 text-slate-700 hover:border-rose-400");
+
+            updateProgress();
+        }
+
+        function chooseMCQ(qId, optIdx) {
+            playSound('click');
+            examState.mcqAnswers[qId] = optIdx;
+            document.getElementById(`q-wrapper-${qId}`).classList.remove('ring-2', 'ring-rose-400', 'bg-rose-50/40', 'p-3');
+
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`btn-${qId}-${i}`);
+                if (i === optIdx) {
+                    btn.className = "w-full text-left p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/90 shadow-sm transition flex items-center justify-between gap-2.5 cursor-pointer";
+                } else {
+                    btn.className = "w-full text-left p-3 rounded-xl border-2 border-slate-200 hover:border-emerald-400 transition flex items-center justify-between gap-2.5 cursor-pointer";
+                }
+            }
+            updateProgress();
+        }
+
+        /* ============================================================================
+         * Dedicated Excel Window #1 Logic (Adding D1 + D2 in D3 = 35)
+         * ============================================================================ */
+        function selectExcel1Cell(cellId) {
+            examState.excel1SelectedCell = cellId;
+            document.getElementById('excel1-name-box').textContent = cellId;
+
+            document.querySelectorAll('#practical-task1-card .excel-cell').forEach(el => el.classList.remove('selected'));
+            const activeCell = document.getElementById(`e1-${cellId}`);
+            if (activeCell) activeCell.classList.add('selected');
+
+            const bar = document.getElementById('excel1-formula-bar');
+            if (cellId === 'D3') {
+                bar.value = examState.task1Solved ? examState.task1Formula : document.getElementById('e1-D3-input').value;
+            } else {
+                bar.value = activeCell ? activeCell.textContent.trim() : '';
+            }
+        }
+
+        function syncExcel1BarToCell(val) {
+            if (examState.excel1SelectedCell !== 'D3') selectExcel1Cell('D3');
+            if (!examState.task1Solved) {
+                document.getElementById('e1-D3-input').value = val;
+            }
+        }
+
+        function syncExcel1CellToBar(val) {
+            document.getElementById('excel1-formula-bar').value = val;
+        }
+
+        function evaluateTask1() {
+            const rawInput = document.getElementById('excel1-formula-bar').value.trim() || document.getElementById('e1-D3-input').value.trim();
+            const normalized = rawInput.replace(/\s+/g, '').toUpperCase();
+
+            if (examState.excel1SelectedCell !== 'D3' && !rawInput) {
+                playSound('error');
+                showToast("Click on cell D3 first, then type =D1+D2", "اضغط على الخلية D3 أولاً ثم اكتب =D1+D2", true);
+                return;
+            }
+
+            const validFormulas = ['=D1+D2', '=D2+D1', '=SUM(D1:D2)', '=SUM(D1,D2)'];
+            if (validFormulas.includes(normalized)) {
+                playSound('success');
+                examState.task1Solved = true;
+                examState.task1Formula = rawInput;
+
+                const cellD3 = document.getElementById('e1-D3');
+                cellD3.classList.remove('bg-amber-50/80', 'hint-pulse');
+                cellD3.classList.add('bg-emerald-50');
+                document.getElementById('e1-D3-input').classList.add('hidden');
+
+                const resDiv = document.getElementById('e1-D3-result');
+                resDiv.classList.remove('hidden');
+                resDiv.innerHTML = `<span class="bg-emerald-600 text-white text-[10px] px-1.5 py-0.5 rounded mr-1.5 font-sans">✓</span>35`;
+
+                const badge = document.getElementById('task1-badge');
+                badge.className = "bg-emerald-500 text-slate-950 px-3 py-1 rounded-full text-xs font-extrabold";
+                badge.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Completed (2 / 2 Marks)';
+
+                document.getElementById('task1-status').innerHTML = `
+                    <span class="text-emerald-700"><i class="fa-solid fa-circle-check mr-1"></i> Well done! Formula <span class="font-mono">${rawInput}</span> calculated <strong>35</strong>.</span>
+                `;
+
+                updateProgress();
+                showToast("Great job! Formula =D1+D2 evaluated to 35.", "أحسنت! تم حساب المجموع بنجاح (35).", false);
+            } else {
+                playSound('error');
+                showToast("Incorrect formula! Type =D1+D2 in cell D3 or the fx bar.", "صيغة غير صحيحة! اكتب =D1+D2 داخل الخلية D3.", true);
+            }
+        }
+
+        function resetTask1() {
+            playSound('click');
+            examState.task1Solved = false;
+            examState.task1Formula = "";
+            examState.excel1SelectedCell = "D3";
+
+            const cellD3 = document.getElementById('e1-D3');
+            cellD3.classList.remove('bg-emerald-50');
+            cellD3.classList.add('bg-amber-50/80', 'hint-pulse');
+
+            const inputEl = document.getElementById('e1-D3-input');
+            inputEl.value = "";
+            inputEl.classList.remove('hidden');
+
+            document.getElementById('e1-D3-result').classList.add('hidden');
+            document.getElementById('excel1-formula-bar').value = "";
+            selectExcel1Cell('D3');
+
+            const badge = document.getElementById('task1-badge');
+            badge.className = "bg-white/10 px-3 py-1 rounded-full text-xs font-bold text-amber-300";
+            badge.innerHTML = '<i class="fa-regular fa-clock mr-1"></i> Pending (2 Marks)';
+
+            document.getElementById('task1-status').innerHTML = `
+                <i class="fa-solid fa-circle-info text-emerald-600 mr-1"></i> Type <span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">=D1+D2</span> in cell D3 and press Enter or Apply.
+            `;
+
+            updateProgress();
+            showToast("Task 1 has been reset.", "تمت إعادة ضبط المهمة الأولى.", false);
+        }
+
+        /* ============================================================================
+         * Dedicated Excel Window #2 Logic (Data -> Sort A-Z)
+         * ============================================================================ */
+        function renderExcel2Grid() {
+            const tbody = document.getElementById('excel2-grid-body');
+            let html = `
+                <tr>
+                    <td class="excel-header text-center">1</td>
+                    <td class="excel-cell px-3 py-1.5 bg-slate-100 font-extrabold text-slate-900">Student Name</td>
+                    <td class="excel-cell px-3 py-1.5 bg-slate-100 font-extrabold text-slate-900">Class</td>
+                    <td class="excel-cell px-3 py-1.5 bg-slate-50"></td>
+                </tr>
+            `;
+
+            examState.studentsRows.forEach((student, idx) => {
+                const rowNum = idx + 2;
+                const highlight = examState.task2Solved
+                    ? 'bg-emerald-50/80 font-bold text-emerald-900'
+                    : 'bg-white font-semibold text-slate-800';
+                html += `
+                    <tr>
+                        <td class="excel-header text-center">${rowNum}</td>
+                        <td class="excel-cell px-3 py-1.5 ${highlight}">${student.name}</td>
+                        <td class="excel-cell px-3 py-1.5 ${highlight}">${student.grade}</td>
+                        <td class="excel-cell px-3 py-1.5 bg-white"></td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        function selectExcel2Tab(tabName) {
+            playSound('click');
+            const tabs = ['Home', 'Insert', 'PageLayout', 'Formulas', 'Data', 'Review', 'View'];
+            tabs.forEach(t => {
+                const tabBtn = document.getElementById(`e2-tab-${t}`);
+                const ribbon = document.getElementById(`e2-ribbon-${t}`);
+                if (t === tabName) {
+                    tabBtn.classList.add('active');
+                    tabBtn.classList.remove('hint-pulse');
+                    ribbon.classList.remove('hidden');
+                } else {
+                    tabBtn.classList.remove('active');
+                    ribbon.classList.add('hidden');
+                }
+            });
+        }
+
+        function executeTask2Sort() {
+            if (examState.task2Solved) return;
+            playSound('success');
+
+            examState.studentsRows.sort((a, b) => a.name.localeCompare(b.name));
+            examState.task2Solved = true;
+            renderExcel2Grid();
+
+            const badge = document.getElementById('task2-badge');
+            badge.className = "bg-emerald-500 text-slate-950 px-3 py-1 rounded-full text-xs font-extrabold";
+            badge.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Completed (2 / 2 Marks)';
+
+            document.getElementById('task2-status').innerHTML = `
+                <span class="text-emerald-700"><i class="fa-solid fa-circle-check mr-1"></i> Excellent! Names sorted alphabetically (Ahmed, Layla, Mariam, Omar, Ziad).</span>
+            `;
+
+            updateProgress();
+            showToast("Excellent! Names sorted alphabetically (A-Z).", "ممتاز! تم ترتيب الأسماء أبجدياً بنجاح.", false);
+        }
+
+        function resetTask2() {
+            playSound('click');
+            examState.task2Solved = false;
+            examState.studentsRows = JSON.parse(JSON.stringify(initialStudentsList));
+
+            selectExcel2Tab('Home');
+            document.getElementById('e2-tab-Data').classList.add('hint-pulse');
+            renderExcel2Grid();
+
+            const badge = document.getElementById('task2-badge');
+            badge.className = "bg-white/10 px-3 py-1 rounded-full text-xs font-bold text-amber-300";
+            badge.innerHTML = '<i class="fa-regular fa-clock mr-1"></i> Pending (2 Marks)';
+
+            document.getElementById('task2-status').innerHTML = `
+                <i class="fa-solid fa-circle-info text-teal-600 mr-1"></i> Click <span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">Data</span> in the toolbar above, then click <span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">Sort (A-Z)</span>.
+            `;
+
+            updateProgress();
+            showToast("Task 2 has been reset.", "تمت إعادة ضبط المهمة الثانية.", false);
+        }
+
+        function updateProgress() {
+            const tfDone = Object.keys(examState.tfAnswers).length;
+            const mcqDone = Object.keys(examState.mcqAnswers).length;
+            const p1 = examState.task1Solved ? 1 : 0;
+            const p2 = examState.task2Solved ? 1 : 0;
+
+            const completed = tfDone + mcqDone + p1 + p2;
+            const pct = Math.round((completed / 12) * 100);
+
+            document.getElementById('completed-count').textContent = completed;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        /* ============================================================================
+         * Submit Exam & Send Score to Google Form
+         * ============================================================================ */
+        function submitExam() {
+            const studentName = document.getElementById('student-name').value.trim();
+            const studentClass = document.getElementById('student-class').value.trim();
+
+            if (!studentName || !studentClass) {
+                playSound('error');
+                const infoCard = document.getElementById('student-info-card');
+                infoCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                if (!studentName) document.getElementById('student-name').focus();
+                else document.getElementById('student-class').focus();
+
+                showToast("Please enter Student Name and Class first!", "يرجى إدخال اسم الطالب والفصل أولاً!", true);
+                return;
+            }
+
+            for (const q of tfQuestions) {
+                if (examState.tfAnswers[q.id] === undefined) {
+                    playSound('error');
+                    const el = document.getElementById(`q-wrapper-${q.id}`);
+                    el.classList.add('ring-2', 'ring-rose-400', 'bg-rose-50/40', 'p-3');
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    showToast("Please answer all True/False questions!", "يرجى الإجابة على جميع أسئلة الصواب والخطأ!", true);
+                    return;
+                }
+            }
+
+            for (const q of mcqQuestions) {
+                if (examState.mcqAnswers[q.id] === undefined) {
+                    playSound('error');
+                    const el = document.getElementById(`q-wrapper-${q.id}`);
+                    el.classList.add('ring-2', 'ring-rose-400', 'bg-rose-50/40', 'p-3');
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    showToast("Please answer all Multiple Choice questions!", "يرجى الإجابة على جميع أسئلة الاختيار من متعدد!", true);
+                    return;
+                }
+            }
+
+            playSound('success');
+
+            let theoryScore = 0;
+            const reviewList = [];
+
+            tfQuestions.forEach((q, idx) => {
+                const userAns = examState.tfAnswers[q.id];
+                const isCorrect = userAns === q.answer;
+                if (isCorrect) theoryScore += 1;
+
+                reviewList.push(`
+                    <div class="p-4 rounded-2xl border ${isCorrect ? 'bg-emerald-50/60 border-emerald-200' : 'bg-rose-50/60 border-rose-200'}">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="font-extrabold text-xs px-2.5 py-0.5 rounded-md ${isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">Q${idx + 1} (True / False)</span>
+                            <span class="text-xs font-extrabold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                                ${isCorrect ? '<i class="fa-solid fa-check mr-1"></i> Correct' : '<i class="fa-solid fa-xmark mr-1"></i> Incorrect'}
+                            </span>
+                        </div>
+                        <p class="font-bold text-sm text-slate-900">${q.en}</p>
+                        <p class="ar-text text-xs text-slate-600 font-bold mt-1 mb-2">${q.ar}</p>
+                        <div class="text-xs flex flex-wrap gap-4 pt-2 border-t border-slate-200/70">
+                            <span>Your Answer: <strong class="${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${userAns ? 'True (صح)' : 'False (خطأ)'}</strong></span>
+                            ${!isCorrect ? `<span>Correct Answer: <strong class="text-emerald-700">${q.answer ? 'True (صح)' : 'False (خطأ)'}</strong></span>` : ''}
+                        </div>
+                    </div>
+                `);
+            });
+
+            mcqQuestions.forEach((q, idx) => {
+                const chosenIdx = examState.mcqAnswers[q.id];
+                const isCorrect = chosenIdx === q.correctIndex;
+                if (isCorrect) theoryScore += 1;
+
+                reviewList.push(`
+                    <div class="p-4 rounded-2xl border ${isCorrect ? 'bg-emerald-50/60 border-emerald-200' : 'bg-rose-50/60 border-rose-200'}">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="font-extrabold text-xs px-2.5 py-0.5 rounded-md ${isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">Q${idx + 6} (Multiple Choice)</span>
+                            <span class="text-xs font-extrabold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                                ${isCorrect ? '<i class="fa-solid fa-check mr-1"></i> Correct' : '<i class="fa-solid fa-xmark mr-1"></i> Incorrect'}
+                            </span>
+                        </div>
+                        <p class="font-bold text-sm text-slate-900">${q.en}</p>
+                        <p class="ar-text text-xs text-slate-600 font-bold mt-1 mb-2">${q.ar}</p>
+                        <div class="text-xs flex flex-wrap gap-4 pt-2 border-t border-slate-200/70">
+                            <span>Your Answer: <strong class="${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${q.options[chosenIdx].en} (${q.options[chosenIdx].ar})</strong></span>
+                            ${!isCorrect ? `<span>Correct Answer: <strong class="text-emerald-700">${q.options[q.correctIndex].en} (${q.options[q.correctIndex].ar})</strong></span>` : ''}
+                        </div>
+                    </div>
+                `);
+            });
+
+            const task1Score = examState.task1Solved ? 2 : 0;
+            const task2Score = examState.task2Solved ? 2 : 0;
+            const totalScore = theoryScore + task1Score + task2Score;
+            const percentage = Math.round((totalScore / 14) * 100);
+
+            reviewList.push(`
+                <div class="p-4 rounded-2xl border ${examState.task1Solved ? 'bg-emerald-50/60 border-emerald-200' : 'bg-rose-50/60 border-rose-200'}">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="font-extrabold text-xs px-2.5 py-0.5 rounded-md ${examState.task1Solved ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">Practical Task 1 (${task1Score} / 2 Marks)</span>
+                        <span class="text-xs font-extrabold ${examState.task1Solved ? 'text-emerald-700' : 'text-rose-700'}">
+                            ${examState.task1Solved ? '<i class="fa-solid fa-check mr-1"></i> Completed' : '<i class="fa-solid fa-xmark mr-1"></i> Incomplete'}
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-slate-800">Add cells D1 and D2 in cell D3 using formula <span class="font-mono">=D1+D2</span> (= 35)</p>
+                </div>
+            `);
+
+            reviewList.push(`
+                <div class="p-4 rounded-2xl border ${examState.task2Solved ? 'bg-emerald-50/60 border-emerald-200' : 'bg-rose-50/60 border-rose-200'}">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="font-extrabold text-xs px-2.5 py-0.5 rounded-md ${examState.task2Solved ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">Practical Task 2 (${task2Score} / 2 Marks)</span>
+                        <span class="text-xs font-extrabold ${examState.task2Solved ? 'text-emerald-700' : 'text-rose-700'}">
+                            ${examState.task2Solved ? '<i class="fa-solid fa-check mr-1"></i> Completed' : '<i class="fa-solid fa-xmark mr-1"></i> Incomplete'}
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-slate-800">Sort student names alphabetically using <span class="font-mono">Data → Sort (A-Z)</span></p>
+                </div>
+            `);
+
+            document.getElementById('exam-container').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('res-student-name').textContent = studentName;
+            document.getElementById('res-student-class').textContent = `Class: ${studentClass}`;
+            document.getElementById('res-total-score').textContent = totalScore;
+            document.getElementById('res-percentage').textContent = `Percentage: ${percentage}%`;
+            document.getElementById('res-theory-score').textContent = `${theoryScore} / 10`;
+            document.getElementById('res-task1-score').textContent = `${task1Score} / 2`;
+            document.getElementById('res-task2-score').textContent = `${task2Score} / 2`;
+            document.getElementById('review-items-container').innerHTML = reviewList.join('');
+
+            const scorePayload = `${totalScore} / 14 (${percentage}%) - Theory: ${theoryScore}/10 | Excel Sum: ${task1Score}/2 | Excel Sort: ${task2Score}/2`;
+            submitToGoogleForm(studentName, studentClass, scorePayload);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function submitToGoogleForm(name, studentClass, scoreSummary) {
+            const statusBox = document.getElementById('gform-status-box');
+            const params = new URLSearchParams();
+            params.append(GOOGLE_FORM_CONFIG.fields.studentName, name);
+            params.append(GOOGLE_FORM_CONFIG.fields.studentClass, studentClass);
+            params.append(GOOGLE_FORM_CONFIG.fields.totalScore, scoreSummary);
+
+            fetch(GOOGLE_FORM_CONFIG.actionUrl, {
+                method: "POST",
+                mode: "no-cors",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: params.toString()
+            })
+            .then(() => {
+                statusBox.className = "max-w-lg mx-auto mb-6 text-xs sm:text-sm font-bold px-4 py-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center justify-center gap-2";
+                statusBox.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i> <span>Score recorded successfully in Google Form! / تم تسجيل الدرجة بنجاح</span>`;
+            })
+            .catch(() => {
+                statusBox.className = "max-w-lg mx-auto mb-6 text-xs sm:text-sm font-bold px-4 py-3 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 flex items-center justify-center gap-2";
+                statusBox.innerHTML = `<i class="fa-solid fa-camera text-amber-600 text-lg"></i> <span>Please take a screenshot of your score to send to your teacher.</span>`;
+            });
+        }
+    </script>
+</body>
+</html>
