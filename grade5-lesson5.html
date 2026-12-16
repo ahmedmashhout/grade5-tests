@@ -13,6 +13,23 @@
     .font-ar { font-family: "Cairo", "Inter", sans-serif; }
     @keyframes popBounce { 0% { transform: scale(0.92) translateY(6px); opacity: 0.4; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
     .popup-animate { animation: popBounce 0.25s ease-out; }
+  
+    label:has(input[type=radio]:checked){border-color:#059669;background:#ecfdf5;box-shadow:0 0 0 2px #05966933}
+    button:focus-visible,input:focus-visible{outline:3px solid #34d399;outline-offset:2px}
+    .os{font-family:"Segoe UI",Cairo,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+    .wall{position:relative;height:330px;background:radial-gradient(circle at 70% 65%,#38bdf8,#1d4ed8 45%,#0b1f4d);touch-action:manipulation}
+    .ico{display:flex;flex-direction:column;align-items:center;gap:3px;width:82px;padding:6px 2px;border-radius:6px;font-size:11px;font-weight:600;text-align:center;border:1px solid transparent;cursor:pointer;word-break:break-word}
+    .ico b{font-size:32px;line-height:38px;font-weight:400}
+    .ico:hover,.ico.sel{background:#60a5fa40;border-color:#93c5fd}
+    .menu{position:absolute;z-index:5;width:160px;background:#f9fafb;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 10px 30px #0007;padding:4px;color:#0f172a;font-size:12px}
+    .menu button{display:flex;justify-content:space-between;width:100%;padding:6px 10px;border-radius:5px;text-align:left;cursor:pointer}
+    .menu button:hover{background:#dbeafe}
+    .pulse{animation:pulse2 1.2s infinite}
+    @keyframes pulse2{50%{box-shadow:0 0 0 6px #fbbf2466}}
+    .thumb{width:44px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #fff;box-shadow:0 1px 4px #0004}
+    .drop{background:#bfdbfe!important;border-color:#2563eb!important}
+    .ghost{position:fixed;z-index:99;pointer-events:none;opacity:.85}
+    @media (prefers-reduced-motion:reduce){.pulse,.popup-animate{animation:none}}
   </style>
 </head>
 <body class="bg-[#0b1320] text-slate-900 min-h-screen antialiased selection:bg-emerald-500 selection:text-white">
@@ -401,91 +418,45 @@
           <span class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold shrink-0 whitespace-nowrap">5 Marks</span>
         </div>
 
-        <div class="p-5 sm:p-6 space-y-4">
-          <div>
-            <p class="font-bold text-slate-900 text-sm sm:text-base">
-              Work on the desktop below. Create a new folder called <strong>Math Homework</strong> by doing the five steps yourself, in order: right-click on the empty space, choose New, choose Folder, type the name, then press Enter.
-            </p>
-            <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
-              اعمل على سطح المكتب بالأسفل، وأنشئ مجلداً جديداً باسم «Math Homework» بنفسك وبالترتيب: اضغط بالزر الأيمن على مساحة فارغة، اختر New، ثم Folder، اكتب الاسم، ثم اضغط Enter. كل خطوة صحيحة = درجة.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-5 gap-1.5 text-center">
-            <div id="simStep1" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">1<br />Right-click</div>
-            <div id="simStep2" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">2<br />New</div>
-            <div id="simStep3" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">3<br />Folder</div>
-            <div id="simStep4" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">4<br />Name</div>
-            <div id="simStep5" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">5<br />Enter</div>
-          </div>
-
-          <div class="rounded-2xl overflow-hidden border border-slate-300">
-            <div class="bg-[#0f172a] px-4 py-2.5 flex items-center justify-between gap-2">
-              <span class="text-white font-extrabold text-xs sm:text-sm">Desktop</span>
-              <span id="deskHint" class="text-emerald-400 text-[10px] sm:text-xs font-bold text-right">Step 1: right-click on empty space</span>
-            </div>
-
-            <div class="bg-[#1b2a41] p-3 space-y-3">
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="deskIconTap()" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
-                  <span class="text-slate-200"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>
-                  <span class="text-[10px] font-bold text-slate-200">Documents</span>
-                </button>
-                <button type="button" onclick="deskIconTap()" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
-                  <span class="text-slate-200"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path></svg></span>
-                  <span class="text-[10px] font-bold text-slate-200">Recycle Bin</span>
-                </button>
-              </div>
-
-              <button type="button" id="deskEmpty" onclick="deskRightClick()"
-                class="w-full h-36 rounded-xl border-2 border-dashed border-slate-500 hover:border-emerald-400 hover:bg-white/5 transition cursor-pointer flex flex-col items-center justify-center gap-1 px-3">
-                <span class="text-emerald-300"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6"></rect><path d="M12 7v4"></path></svg></span>
-                <span class="text-[11px] font-bold text-slate-300 text-center leading-snug">Empty space — tap here to right-click<br />مساحة فارغة: اضغط هنا بالزر الأيمن</span>
-              </button>
-
-              <div id="newFolderIcon" class="hidden items-center gap-2 p-2 rounded-xl bg-white/10 border border-emerald-400/50">
-                <span class="text-amber-300"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>
-                <span id="newFolderLabel" class="text-[11px] font-extrabold text-emerald-300">New folder</span>
-              </div>
-            </div>
-
-            <div id="contextMenu" class="hidden border-t border-slate-300 bg-white p-1.5">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2 py-1">Menu</div>
-              <div class="grid grid-cols-2 gap-1">
-                <button type="button" onclick="contextPick('open')" class="text-left px-3 py-2 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">Open</button>
-                <button type="button" onclick="contextPick('new')" class="text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-xs font-extrabold text-slate-900 cursor-pointer">New ▸</button>
-                <button type="button" onclick="contextPick('rename')" class="text-left px-3 py-2 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">Rename</button>
-                <button type="button" onclick="contextPick('delete')" class="text-left px-3 py-2 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">Delete</button>
-              </div>
-            </div>
-
-            <div id="newMenu" class="hidden border-t border-slate-300 bg-white p-1.5">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2 py-1">New ▸</div>
-              <div class="grid grid-cols-2 gap-1">
-                <button type="button" onclick="newPick('folder')" class="text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-xs font-extrabold text-slate-900 cursor-pointer"><span class="inline-block align-middle mr-1 text-amber-500"><svg class="w-4 h-4 inline" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>Folder</button>
-                <button type="button" onclick="newPick('shortcut')" class="text-left px-3 py-2 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">Shortcut</button>
-                <button type="button" onclick="newPick('text')" class="text-left px-3 py-2 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">Text Document</button>
-                <button type="button" onclick="newPick('image')" class="text-left px-3 py-2 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">Bitmap image</button>
-              </div>
-            </div>
-
-            <div id="renameArea" class="hidden border-t border-slate-300 bg-slate-50 p-3 space-y-2">
-              <label for="folderNameInput" class="block text-[11px] font-extrabold text-slate-700">
-                Folder name / اسم المجلد:
-              </label>
-              <input type="text" id="folderNameInput" oninput="nameTyped()" placeholder="Type the name here... e.g. Math Homework"
-                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:border-emerald-600" />
-              <button type="button" id="enterKey" onclick="enterPress()"
-                class="w-full px-4 py-3 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-emerald-400 font-extrabold text-sm transition cursor-pointer">
-                ⏎ Enter — press to confirm the name / اضغط Enter لتأكيد الاسم
-              </button>
-            </div>
-          </div>
-
-          <div id="simAStatus" class="p-3 rounded-xl bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-semibold">
-            Status: 0 of 5 steps done. Start with step 1.
-          </div>
-        </div>
+        <div class="p-3 sm:p-6 space-y-4">
+<p class="font-bold text-slate-900 text-sm sm:text-base">Create a new folder named <strong>Math Homework</strong> on this computer.</p>
+<p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold" dir="rtl">أنشئ مجلداً باسم Math Homework. على الكمبيوتر: اضغط بالزر الأيمن للماوس. على الموبايل: اضغط مطوّلاً على سطح المكتب.</p>
+<div class="grid grid-cols-5 gap-1.5 text-center"><div id="simStep1" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">1<br />Right-click</div><div id="simStep2" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">2<br />New</div><div id="simStep3" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">3<br />Folder</div><div id="simStep4" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">4<br />Name</div><div id="simStep5" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">5<br />Enter</div></div>
+<div id="deskHint" class="font-ar text-center text-sm font-extrabold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2" dir="rtl"></div>
+<div class="os rounded-xl overflow-hidden border-4 border-slate-800 text-white" dir="ltr">
+  <div id="desk" class="wall overflow-hidden">
+    <div class="p-2 flex flex-col items-start gap-1">
+      <button type="button" class="ico" onclick="deskIconTap()"><b>💻</b>This PC</button>
+      <button type="button" class="ico" onclick="deskIconTap()"><b>🗑️</b>Recycle Bin</button>
+      <div id="newFolderIcon" class="ico sel hidden" ondblclick="openNew()" onclick="openNew()"><b>📁</b><span id="newFolderLabel" class="hidden"></span>
+        <input id="folderNameInput" type="text" maxlength="40" autocomplete="off" enterkeyhint="done" aria-label="Folder name" class="w-24 text-center text-[11px] text-slate-900 bg-white border border-blue-600 rounded-sm" /></div>
+    </div>
+    <div id="contextMenu" class="menu hidden">
+      <button type="button" onclick="contextPick('view')"><span>View</span><span>›</span></button>
+      <button type="button" onclick="contextPick('sort')"><span>Sort by</span><span>›</span></button>
+      <button type="button" onclick="contextPick('refresh')">Refresh</button><hr>
+      <button type="button" id="miNew" onclick="contextPick('new')"><span>New</span><span>›</span></button><hr>
+      <button type="button" onclick="contextPick('display')">Display settings</button>
+    </div>
+    <div id="newMenu" class="menu hidden" style="width:140px">
+      <button type="button" id="miFolder" onclick="newPick('folder')">📁 Folder</button>
+      <button type="button" onclick="newPick('shortcut')">🔗 Shortcut</button>
+      <button type="button" onclick="newPick('text')">📄 Text Document</button>
+      <button type="button" onclick="newPick('image')">🖼️ Bitmap image</button>
+    </div>
+    <div id="newWindow" class="menu hidden" style="left:10%;top:60px;width:80%">
+      <div class="flex justify-between font-bold p-1"><span id="newWindowTitle"></span><button type="button" style="width:auto" onclick="document.getElementById('newWindow').classList.add('hidden')">✕</button></div>
+      <div class="bg-white text-slate-400 text-center py-10">This folder is empty.</div>
+    </div>
+  </div>
+  <div class="bg-slate-900 flex items-center justify-between px-3 py-1.5 text-xs"><span class="text-lg text-sky-400">⊞</span><span class="bg-slate-700 rounded px-3 py-1">🔍 Search</span><span id="clock"></span></div>
+</div>
+<div class="grid grid-cols-2 gap-2 font-ar text-xs font-bold">
+  <button type="button" onclick="deskRightClick()" class="rounded-xl border border-slate-300 py-2.5 text-slate-800">🖱️ زر الماوس الأيمن</button>
+  <button type="button" onclick="enterPress()" class="rounded-xl bg-slate-900 text-emerald-400 py-2.5">⏎ Enter</button>
+</div>
+<div id="simAStatus" aria-live="polite" class="p-3 rounded-xl bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-semibold">Status: start with step 1.</div>
+</div>
       </section>
 
       <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
@@ -497,101 +468,21 @@
           <span class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold shrink-0 whitespace-nowrap">5 Marks</span>
         </div>
 
-        <div class="p-5 sm:p-6 space-y-4">
-          <div>
-            <p class="font-bold text-slate-900 text-sm sm:text-base">
-              The main folder <strong>Family Photos</strong> is open and holds five items: images, videos and a subfolder. Tap an item, then tap the place where it belongs. Each correct place is one mark.
-            </p>
-            <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
-              المجلد الرئيسي «Family Photos» مفتوح ويحتوي على خمسة عناصر: صور وفيديوهات ومجلد فرعي. اضغط على العنصر ثم اضغط على المكان الصحيح له. كل وضع صحيح = درجة. لاحظ أن المجلد الرئيسي يحتوي على ملفات ومجلدات فرعية معاً.
-            </p>
-          </div>
-
-          <div class="rounded-2xl overflow-hidden border border-slate-300">
-            <div class="bg-[#0f172a] px-4 py-2.5 flex items-center justify-between gap-2">
-              <span class="text-white font-extrabold text-xs sm:text-sm"><span class="inline-block align-middle mr-1 text-amber-300"><svg class="w-4 h-4 inline" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>Family Photos <span class="text-emerald-400 text-[10px] font-bold">(main folder)</span></span>
-              <span id="folderCounter" class="text-slate-300 text-[10px] sm:text-xs font-bold">0 of 5 placed</span>
-            </div>
-
-            <div class="p-3 space-y-3 bg-white">
-              <div class="grid grid-cols-3 gap-1.5">
-                <button type="button" onclick="placeInto('photos')" id="zonePhotos"
-                  class="rounded-xl border-2 border-slate-200 bg-slate-50 px-1 py-2.5 text-center hover:border-emerald-500 transition cursor-pointer">
-                  <div class="text-emerald-600 flex justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div>
-                  <div class="text-[10px] font-extrabold text-slate-700 mt-1 leading-tight">Photos<br />subfolder</div>
-                </button>
-                <button type="button" onclick="placeInto('videos')" id="zoneVideos"
-                  class="rounded-xl border-2 border-slate-200 bg-slate-50 px-1 py-2.5 text-center hover:border-emerald-500 transition cursor-pointer">
-                  <div class="text-emerald-600 flex justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div>
-                  <div class="text-[10px] font-extrabold text-slate-700 mt-1 leading-tight">Videos<br />subfolder</div>
-                </button>
-                <button type="button" onclick="placeInto('main')" id="zoneMain"
-                  class="rounded-xl border-2 border-slate-200 bg-slate-50 px-1 py-2.5 text-center hover:border-emerald-500 transition cursor-pointer">
-                  <div class="text-emerald-600 flex justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 13h6"></path></svg></div>
-                  <div class="text-[10px] font-extrabold text-slate-700 mt-1 leading-tight">Keep in<br />main folder</div>
-                </button>
-              </div>
-
-              <div class="space-y-1.5">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Items inside the main folder</div>
-
-                <button type="button" onclick="selectItem('i1')" id="item-i1"
-                  class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer">
-                  <span class="text-sky-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 17-5-5-6 6"></path></svg></span>
-                  <span class="min-w-0 flex-1">
-                    <span class="block text-xs font-extrabold text-slate-900">beach.jpg</span>
-                    <span class="block text-[10px] font-semibold text-slate-500">Image file / ملف صورة</span>
-                  </span>
-                  <span id="itemMark-i1" class="shrink-0 text-[10px] font-extrabold text-slate-400">tap</span>
-                </button>
-
-                <button type="button" onclick="selectItem('i2')" id="item-i2"
-                  class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer">
-                  <span class="text-violet-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"></rect><path d="m15 12 6-4v8z"></path></svg></span>
-                  <span class="min-w-0 flex-1">
-                    <span class="block text-xs font-extrabold text-slate-900">birthday.mp4</span>
-                    <span class="block text-[10px] font-semibold text-slate-500">Video file / ملف فيديو</span>
-                  </span>
-                  <span id="itemMark-i2" class="shrink-0 text-[10px] font-extrabold text-slate-400">tap</span>
-                </button>
-
-                <button type="button" onclick="selectItem('i3')" id="item-i3"
-                  class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer">
-                  <span class="text-amber-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>
-                  <span class="min-w-0 flex-1">
-                    <span class="block text-xs font-extrabold text-slate-900">School Work</span>
-                    <span class="block text-[10px] font-semibold text-slate-500">Subfolder / مجلد فرعي</span>
-                  </span>
-                  <span id="itemMark-i3" class="shrink-0 text-[10px] font-extrabold text-slate-400">tap</span>
-                </button>
-
-                <button type="button" onclick="selectItem('i4')" id="item-i4"
-                  class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer">
-                  <span class="text-sky-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 17-5-5-6 6"></path></svg></span>
-                  <span class="min-w-0 flex-1">
-                    <span class="block text-xs font-extrabold text-slate-900">summer.png</span>
-                    <span class="block text-[10px] font-semibold text-slate-500">Image file / ملف صورة</span>
-                  </span>
-                  <span id="itemMark-i4" class="shrink-0 text-[10px] font-extrabold text-slate-400">tap</span>
-                </button>
-
-                <button type="button" onclick="selectItem('i5')" id="item-i5"
-                  class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer">
-                  <span class="text-violet-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"></rect><path d="m15 12 6-4v8z"></path></svg></span>
-                  <span class="min-w-0 flex-1">
-                    <span class="block text-xs font-extrabold text-slate-900">trip.mov</span>
-                    <span class="block text-[10px] font-semibold text-slate-500">Video file / ملف فيديو</span>
-                  </span>
-                  <span id="itemMark-i5" class="shrink-0 text-[10px] font-extrabold text-slate-400">tap</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div id="simBStatus" class="p-3 rounded-xl bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-semibold">
-            Status: tap an item first, then tap its place.
-          </div>
-        </div>
+        <div class="p-3 sm:p-6 space-y-4">
+<p class="font-bold text-slate-900 text-sm sm:text-base">Organize <strong>Family Photos</strong>: move each of the five files into the correct subfolder.</p>
+<p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold" dir="rtl">اسحب كل ملف وأفلته داخل المجلد الفرعي المناسب (أو اضغط على الملف ثم على المجلد). اضغط على المجلد لفتحه. كل ملف في مكانه = درجة.</p>
+<div class="os rounded-xl overflow-hidden border border-slate-400 shadow-lg bg-white text-slate-900" dir="ltr">
+  <div class="bg-slate-200 flex justify-between px-3 py-1.5 text-xs font-bold"><span id="winTitle">📁 Family Photos</span><span class="tracking-[.6em]">—▢✕</span></div>
+  <div class="flex items-center gap-2 px-2 py-1.5 border-b text-xs">
+    <button type="button" onclick="openFolder('main')" class="px-2 py-1 rounded hover:bg-slate-100 text-base" aria-label="Back">←</button>
+    <div id="address" class="flex-1 border rounded px-2 py-1 truncate"></div>
+    <button type="button" onclick="undoMove()" class="px-2 py-1 rounded border font-bold">↶ Undo</button>
+  </div>
+  <div id="explorer" class="flex flex-wrap content-start gap-1 p-2" style="min-height:220px"></div>
+  <div class="flex justify-between border-t bg-slate-50 px-3 py-1 text-[11px] text-slate-500"><span id="itemCount"></span><span id="folderCounter">0 of 5 moved</span></div>
+</div>
+<div id="simBStatus" aria-live="polite" class="p-3 rounded-xl bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-semibold">Status: drag a file into a folder.</div>
+</div>
       </section>
 
       <button type="submit"
@@ -712,234 +603,186 @@
     }
 
     /* ---------------- Practical Lab 1: create a new folder ---------------- */
-
+    const $ = (id) => document.getElementById(id);
+    const TARGET = "math homework";
     const SIMA_LABELS = ["Right-click", "New", "Folder", "Name", "Enter"];
-    const SIMA_HINTS = [
-      "Step 1: right-click on empty space",
-      "Step 2: choose New from the menu",
-      "Step 3: choose Folder",
-      "Step 4: type the folder name",
-      "Step 5: press Enter to confirm",
-      "Done ✓ folder created"
-    ];
+    const HINTS = ["١) كليك يمين (أو ضغطة مطوّلة) على مكان فاضي", "٢) اختر New", "٣) اختر Folder", "٤) اكتب Math Homework", "٥) اضغط Enter", "أحسنت ✓ تم إنشاء المجلد. اضغط عليه لفتحه"];
     let simAStep = 0;
 
-    function markSimStep(n) {
-      const el = document.getElementById("simStep" + n);
-      el.className = "rounded-xl border border-emerald-400 bg-emerald-100 px-1 py-2 text-[10px] font-extrabold text-emerald-900 leading-tight";
-      el.innerHTML = "✓<br>" + SIMA_LABELS[n - 1];
+    function note(id, msg, ok) {
+      const b = $(id);
+      b.className = "p-3 rounded-xl border text-xs sm:text-sm font-bold " + (ok ? "bg-emerald-100 border-emerald-300 text-emerald-900" : "bg-amber-50 border-amber-300 text-amber-900");
+      b.textContent = msg;
     }
-
-    function simANote(message, ok) {
-      const box = document.getElementById("simAStatus");
-      box.className = ok
-        ? "p-3 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs sm:text-sm font-extrabold"
-        : "p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs sm:text-sm font-semibold";
-      box.textContent = message;
+    function guide() {
+      $("deskHint").textContent = HINTS[simAStep];
+      $("miNew").classList.toggle("pulse", simAStep === 1);
+      $("miFolder").classList.toggle("pulse", simAStep === 2);
     }
-
-    function deskIconTap() {
-      simANote("You tapped an icon, which only selects it. To create a folder, right-click on an empty space first (step 1).", false);
-    }
-
-    function deskRightClick() {
-      try {
-        if (simAStep === 0) {
-          simAStep = 1;
-          markSimStep(1);
-          simANote("✓ Step 1 done: the menu appeared. Now choose New (step 2).", true);
-        }
-        document.getElementById("contextMenu").classList.remove("hidden");
-        document.getElementById("deskHint").textContent = SIMA_HINTS[Math.min(simAStep, 5)];
-      } catch (err) {
-        console.error("Error in deskRightClick:", err);
+    function reach(n) {
+      while (simAStep < n) {
+        simAStep++;
+        const el = $("simStep" + simAStep);
+        el.className = "rounded-xl border border-emerald-400 bg-emerald-100 px-1 py-2 text-[10px] font-extrabold text-emerald-900 leading-tight";
+        el.innerHTML = "✓<br>" + SIMA_LABELS[simAStep - 1];
       }
+      guide(); updateProgress();
     }
-
+    function closeMenus() { $("contextMenu").classList.add("hidden"); $("newMenu").classList.add("hidden"); }
+    function deskRightClick(x, y) {
+      if (simAStep >= 3) return;
+      const w = $("desk").clientWidth, m = $("contextMenu");
+      closeMenus();
+      m.style.left = Math.max(4, Math.min(x ?? w / 3, w - 306)) + "px";
+      m.style.top = Math.max(4, Math.min(y ?? 60, 120)) + "px";
+      m.classList.remove("hidden");
+      reach(Math.max(simAStep, 1));
+      note("simAStatus", "✓ The menu appeared. Choose New.", true);
+    }
+    function deskIconTap() { note("simAStatus", "That only selects the icon. Right-click on an empty space."); }
     function contextPick(kind) {
-      try {
-        if (simAStep === 0) {
-          simANote("Right-click on the empty space first, so the menu can appear (step 1).", false);
-          return;
-        }
-        if (kind !== "new") {
-          simANote("That is not the command for a new folder. In the menu, choose New.", false);
-          return;
-        }
-        if (simAStep === 1) {
-          simAStep = 2;
-          markSimStep(2);
-          simANote("✓ Step 2 done: the New menu opened. Now choose Folder (step 3).", true);
-        }
-        document.getElementById("newMenu").classList.remove("hidden");
-        document.getElementById("deskHint").textContent = SIMA_HINTS[Math.min(simAStep, 5)];
-      } catch (err) {
-        console.error("Error in contextPick:", err);
-      }
+      if (kind !== "new") return note("simAStatus", "Not this command. Choose New.");
+      const m = $("contextMenu"), n = $("newMenu");
+      n.style.left = Math.min(m.offsetLeft + m.offsetWidth - 2, $("desk").clientWidth - 142) + "px";
+      n.style.top = m.offsetTop + 90 + "px";
+      n.classList.remove("hidden");
+      reach(Math.max(simAStep, 2));
+      note("simAStatus", "✓ Now choose Folder.", true);
     }
-
     function newPick(kind) {
-      try {
-        if (simAStep < 2) {
-          simANote("Choose New from the menu first (step 2).", false);
-          return;
-        }
-        if (kind !== "folder") {
-          simANote("That creates a different item, not a folder. Choose Folder.", false);
-          return;
-        }
-        if (simAStep === 2) {
-          simAStep = 3;
-          markSimStep(3);
-          simANote("✓ Step 3 done: a new folder appeared with the name New folder. Now type your own name (step 4).", true);
-        }
-        document.getElementById("contextMenu").classList.add("hidden");
-        document.getElementById("newMenu").classList.add("hidden");
-        document.getElementById("newFolderIcon").classList.remove("hidden");
-        document.getElementById("newFolderIcon").classList.add("flex");
-        document.getElementById("renameArea").classList.remove("hidden");
-        document.getElementById("deskHint").textContent = SIMA_HINTS[Math.min(simAStep, 5)];
-        document.getElementById("folderNameInput").focus();
-      } catch (err) {
-        console.error("Error in newPick:", err);
-      }
+      if (kind !== "folder") return note("simAStatus", "That creates a different item. Choose Folder.");
+      closeMenus();
+      $("newFolderIcon").classList.remove("hidden");
+      const input = $("folderNameInput");
+      input.value = "New folder";
+      input.focus(); input.select();
+      reach(3);
+      note("simAStatus", "✓ A new folder appeared. Type its name over “New folder”.", true);
     }
-
+    const cleanName = () => $("folderNameInput").value.trim().replace(/\s+/g, " ");
     function nameTyped() {
-      try {
-        const value = document.getElementById("folderNameInput").value.trim();
-        const label = document.getElementById("newFolderLabel");
-        if (value) label.textContent = value;
-        if (value && simAStep === 3) {
-          simAStep = 4;
-          markSimStep(4);
-          simANote("✓ Step 4 done: the name is typed. Now press Enter to confirm it (step 5).", true);
-          document.getElementById("deskHint").textContent = SIMA_HINTS[4];
-        }
-      } catch (err) {
-        console.error("Error in nameTyped:", err);
+      if (simAStep === 3 && cleanName().toLowerCase() === TARGET) {
+        reach(4); note("simAStatus", "✓ Correct name. Press Enter.", true);
       }
     }
-
     function enterPress() {
-      try {
-        const value = document.getElementById("folderNameInput").value.trim();
-        if (simAStep < 4) {
-          simANote("Type the folder name first (step 4), then press Enter.", false);
-          return;
-        }
-        if (!value) {
-          simANote("The name is empty. Type a name first (step 4), then press Enter.", false);
-          return;
-        }
-        if (simAStep === 4) {
-          simAStep = 5;
-          markSimStep(5);
-        }
-        document.getElementById("newFolderLabel").textContent = value;
-        document.getElementById("deskHint").textContent = SIMA_HINTS[5];
-        simANote('✓ Folder created: "' + value + '". All 5 steps are done (5 / 5 marks).', true);
-        updateProgress();
-      } catch (err) {
-        console.error("Error in enterPress:", err);
-      }
+      if (simAStep < 3 || simAStep === 5) return note("simAStatus", simAStep === 5 ? "The folder is already created." : "Create the folder first.", simAStep === 5);
+      if (cleanName().toLowerCase() !== TARGET) return note("simAStatus", "Type the name exactly: Math Homework");
+      reach(5);
+      $("newFolderLabel").textContent = cleanName();
+      $("newFolderLabel").classList.remove("hidden");
+      $("folderNameInput").classList.add("hidden");
+      note("simAStatus", "✓ Folder “" + cleanName() + "” created (5 / 5).", true);
     }
+    function openNew() {
+      if (simAStep < 5) return;
+      $("newWindowTitle").textContent = "📁 " + cleanName();
+      $("newWindow").classList.remove("hidden");
+    }
+    $("folderNameInput").addEventListener("input", nameTyped);
+    $("folderNameInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); enterPress(); }
+    });
+    (function () {
+      const desk = $("desk");
+      let timer, start;
+      const empty = (e) => !e.target.closest(".ico,.menu");
+      const at = (e) => { const r = desk.getBoundingClientRect(); deskRightClick(e.clientX - r.left, e.clientY - r.top); };
+      desk.addEventListener("contextmenu", (e) => { e.preventDefault(); clearTimeout(timer); if (empty(e)) at(e); });
+      desk.addEventListener("pointerdown", (e) => {
+        if (!empty(e)) return;
+        closeMenus(); start = e;
+        if (e.pointerType !== "mouse") timer = setTimeout(() => at(e), 500);
+      });
+      desk.addEventListener("pointermove", (e) => { if (start && Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) > 10) clearTimeout(timer); });
+      ["pointerup", "pointercancel"].forEach((t) => desk.addEventListener(t, () => clearTimeout(timer)));
+      const tick = () => ($("clock").textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }));
+      tick(); setInterval(tick, 30000); guide();
+    })();
 
-    /* ---------------- Practical Lab 2: inside the folder ---------------- */
-
-    const ITEM_KEY = { i1: "photos", i2: "videos", i3: "main", i4: "photos", i5: "videos" };
-    const ITEM_NAME = {
-      i1: "beach.jpg (image)",
-      i2: "birthday.mp4 (video)",
-      i3: "School Work (subfolder)",
-      i4: "summer.png (image)",
-      i5: "trip.mov (video)"
+    /* ---------------- Practical Lab 2: File Explorer ---------------- */
+    const FILES = {
+      i1: { name: "beach.jpg", key: "Photos", icon: "🏖️", bg: "#bae6fd" },
+      i2: { name: "birthday.mp4", key: "Videos", icon: "▶️", bg: "#1e293b" },
+      i3: { name: "homework.docx", key: "School Work", icon: "📝", bg: "#dbeafe" },
+      i4: { name: "summer.png", key: "Photos", icon: "🌻", bg: "#fef9c3" },
+      i5: { name: "trip.mov", key: "Videos", icon: "▶️", bg: "#334155" }
     };
-    const ITEM_WHY = {
-      i1: "it is an image file, so it belongs in the Photos subfolder",
-      i2: "it is a video file, so it belongs in the Videos subfolder",
-      i3: "it is a subfolder, so it stays inside the main folder with the other subfolders",
-      i4: "it is an image file, so it belongs in the Photos subfolder",
-      i5: "it is a video file, so it belongs in the Videos subfolder"
-    };
-    const ZONE_NAME = { photos: "Photos subfolder", videos: "Videos subfolder", main: "main folder" };
+    const FOLDERS = ["Photos", "Videos", "School Work"];
+    const placement = {}, history = [];
+    let selectedItem = null, current = "main";
 
-    const placement = {};
-    let selectedItem = null;
-
-    function selectItem(id) {
-      try {
-        selectedItem = id;
-        ["i1", "i2", "i3", "i4", "i5"].forEach((key) => {
-          const el = document.getElementById("item-" + key);
-          if (!el) return;
-          const base = "w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 bg-white text-left transition cursor-pointer";
-          el.className = key === id
-            ? "w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-left transition cursor-pointer"
-            : base + (placement[key] ? " border-slate-200" : " border-slate-200");
-        });
-        const box = document.getElementById("simBStatus");
-        box.className = "p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-xs sm:text-sm font-semibold";
-        box.textContent = "Selected: " + ITEM_NAME[id] + ". Now tap the place where it belongs.";
-      } catch (err) {
-        console.error("Error in selectItem:", err);
-      }
+    function render() {
+      const here = Object.keys(FILES).filter((id) => (placement[id] || "main") === current);
+      let html = "";
+      if (current === "main") FOLDERS.forEach((f) => {
+        const n = Object.values(placement).filter((v) => v === f).length;
+        html += `<button type="button" class="ico" data-folder="${f}"><b>📁</b>${f}<small class="text-slate-400">${n} files</small></button>`;
+      });
+      here.forEach((id) => {
+        const f = FILES[id];
+        html += `<button type="button" class="ico ${selectedItem === id ? "sel" : ""}" data-file="${id}" style="touch-action:none"><span class="thumb" style="background:${f.bg}">${f.icon}</span>${f.name}</button>`;
+      });
+      $("explorer").innerHTML = html || '<p class="w-full text-center text-slate-400 text-sm py-10">This folder is empty.</p>';
+      $("address").textContent = "This PC › Pictures › Family Photos" + (current === "main" ? "" : " › " + current);
+      $("winTitle").textContent = "📁 " + (current === "main" ? "Family Photos" : current);
+      $("itemCount").textContent = here.length + (current === "main" ? FOLDERS.length : 0) + " items";
+      $("folderCounter").textContent = Object.keys(placement).length + " of 5 moved";
     }
-
-    function placeInto(zone) {
-      try {
-        const box = document.getElementById("simBStatus");
-        if (!selectedItem) {
-          box.className = "p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs sm:text-sm font-semibold";
-          box.textContent = "Tap one of the items first, then tap its place.";
-          return;
-        }
-
-        const id = selectedItem;
-        placement[id] = zone;
-        const correct = ITEM_KEY[id] === zone;
-
-        const row = document.getElementById("item-" + id);
-        row.className = correct
-          ? "w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-left transition cursor-pointer"
-          : "w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-rose-400 bg-rose-50 text-left transition cursor-pointer";
-
-        const mark = document.getElementById("itemMark-" + id);
-        mark.className = correct
-          ? "shrink-0 text-[10px] font-extrabold text-emerald-700"
-          : "shrink-0 text-[10px] font-extrabold text-rose-700";
-        mark.textContent = correct ? "✓ in " + ZONE_NAME[zone].replace(" subfolder", "") : "✗ try again";
-
-        const done = Object.keys(placement).length;
-        document.getElementById("folderCounter").textContent = done + " of 5 placed";
-
-        if (correct) {
-          box.className = "p-3 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs sm:text-sm font-extrabold";
-          box.textContent = "✓ Correct: " + ITEM_NAME[id] + " goes in the " + ZONE_NAME[zone] + ", because " + ITEM_WHY[id] + ".";
-        } else {
-          box.className = "p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs sm:text-sm font-extrabold";
-          box.textContent = "✗ Not this place: " + ITEM_NAME[id] + " should go in another place, because " + ITEM_WHY[id] + ". You can choose again.";
-        }
-
-        selectedItem = null;
-        ["i1", "i2", "i3", "i4", "i5"].forEach((key) => {
-          const el = document.getElementById("item-" + key);
-          if (!el) return;
-          el.className = "w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer";
-        });
-
-        updateProgress();
-      } catch (err) {
-        console.error("Error in placeInto:", err);
-      }
+    function openFolder(f) { current = f; selectedItem = null; render(); }
+    function moveFile(id, folder) {
+      history.push(id);
+      placement[id] = folder; selectedItem = null;
+      const f = FILES[id], ok = f.key === folder;
+      note("simBStatus", ok ? "✓ Correct: " + f.name + " → " + folder : "✗ " + f.name + " does not belong in " + folder + ". Press Undo and try again.", ok);
+      render(); updateProgress();
     }
+    function undoMove() {
+      const id = history.pop();
+      if (!id) return;
+      delete placement[id]; selectedItem = null;
+      note("simBStatus", FILES[id].name + " is back in Family Photos.");
+      render(); updateProgress();
+    }
+    (function () {
+      const box = $("explorer");
+      let drag = null;
+      const folderAt = (e) => document.elementFromPoint(e.clientX, e.clientY)?.closest("#explorer [data-folder]");
+      const clear = () => { drag?.ghost?.remove(); box.querySelectorAll(".drop").forEach((x) => x.classList.remove("drop")); drag = null; };
+      box.addEventListener("pointerdown", (e) => {
+        const el = e.target.closest("[data-file]");
+        if (!el || e.button) return;
+        drag = { el, id: el.dataset.file, x: e.clientX, y: e.clientY };
+        el.setPointerCapture(e.pointerId);
+      });
+      box.addEventListener("pointermove", (e) => {
+        if (!drag || (!drag.ghost && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8)) return;
+        if (!drag.ghost) { drag.ghost = drag.el.cloneNode(true); drag.ghost.classList.add("ghost", "os"); document.body.appendChild(drag.ghost); }
+        drag.ghost.style.left = e.clientX - 40 + "px";
+        drag.ghost.style.top = e.clientY - 50 + "px";
+        box.querySelectorAll(".drop").forEach((x) => x.classList.remove("drop"));
+        folderAt(e)?.classList.add("drop");
+      });
+      box.addEventListener("pointerup", (e) => {
+        if (!drag) return;
+        const { id, ghost } = drag, target = folderAt(e);
+        clear();
+        if (ghost) { if (target) moveFile(id, target.dataset.folder); return; }
+        selectedItem = id; render();
+        note("simBStatus", "Selected " + FILES[id].name + ". Now tap a folder.");
+      });
+      box.addEventListener("pointercancel", clear);
+      box.addEventListener("click", (e) => {
+        const folder = e.target.closest("[data-folder]")?.dataset.folder;
+        if (folder) return selectedItem ? moveFile(selectedItem, folder) : openFolder(folder);
+        const file = e.target.closest("[data-file]");
+        if (file && e.detail === 0) { selectedItem = file.dataset.file; render(); }
+      });
+      render();
+    })();
 
     function scoreFolderContents() {
-      let right = 0;
-      Object.keys(ITEM_KEY).forEach((id) => {
-        if (placement[id] === ITEM_KEY[id]) right += 1;
-      });
-      return right;
+      return Object.keys(FILES).filter((id) => placement[id] === FILES[id].key).length;
     }
 
     /* ---------------- Progress bar ---------------- */
@@ -954,7 +797,7 @@
         });
 
         if (simAStep > 0) completed += 1;
-        if (Object.keys(ITEM_KEY).every((id) => placement[id])) completed += 1;
+        if (Object.keys(FILES).every((id) => placement[id])) completed += 1;
 
         const pct = Math.round((completed / TOTAL_STEPS) * 100);
         document.getElementById("progressBarFill").style.width = pct + "%";
