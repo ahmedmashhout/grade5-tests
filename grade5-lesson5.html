@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primary 5 • First Term • Lesson 5 | Digital Files Interactive Exam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Inter", "Cairo", system-ui, -apple-system, sans-serif; background-color: #0b1320; }
+    .font-ar { font-family: "Cairo", "Inter", sans-serif; }
+    @keyframes popBounce { 0% { transform: scale(0.92) translateY(6px); opacity: 0.4; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+    .popup-animate { animation: popBounce 0.25s ease-out; }
+  </style>
+</head>
+<body class="bg-[#0b1320] text-slate-900 min-h-screen antialiased selection:bg-emerald-500 selection:text-white">
+
+  <div class="sticky top-0 z-50 shadow-xl">
+    <header class="bg-[#0f172a] border-b border-slate-800 px-4 py-3.5 sm:px-6">
+      <div class="max-w-3xl mx-auto flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shrink-0 shadow-lg shadow-emerald-950/50">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="inline-flex items-center px-3 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-400 text-xs font-bold mb-1">
+                Primary 5 • Lesson 5
+              </div>
+              <h1 class="text-white font-extrabold text-base sm:text-xl leading-snug">
+                Digital Files and How to Deal with Them
+              </h1>
+            </div>
+          </div>
+          <span class="font-ar text-slate-300 font-bold text-xs sm:text-sm text-right shrink-0">
+            الصف الخامس<br class="sm:hidden" /> الابتدائي
+          </span>
+        </div>
+        <div class="flex justify-end">
+          <div class="bg-[#162236] border border-slate-700/80 rounded-xl px-3.5 py-1.5 text-right">
+            <div class="text-[10px] tracking-wider uppercase font-bold text-slate-400">PREPARED BY</div>
+            <div class="text-emerald-400 font-extrabold text-xs sm:text-sm flex items-center justify-end gap-1.5">
+              <span>Mr Ahmed Mashhout</span>
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="bg-[#131e32] border-b border-slate-800 px-4 py-2.5 sm:px-6">
+      <div class="max-w-3xl mx-auto flex items-center gap-3">
+        <div class="flex items-center gap-1.5 text-slate-300 text-xs sm:text-sm font-bold shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Progress:</span>
+        </div>
+        <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700/60">
+          <div id="progressBarFill" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="progressCounter" class="text-emerald-400 font-extrabold text-xs sm:text-sm shrink-0">0 / 12</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-3xl mx-auto px-3 sm:px-6 py-6 pb-14">
+
+    <section id="step1Card" class="bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-gradient-to-br from-[#0f292e] via-[#0d3b36] to-[#065f46] px-6 py-7 text-white">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Student Information</h2>
+        <p class="font-ar text-emerald-300 font-semibold text-sm sm:text-base mt-1" dir="rtl">بيانات الطالب (مطلوبة لتسجيل الدرجة)</p>
+        <div class="mt-4 inline-flex items-center px-4 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-400/40 text-emerald-300 font-extrabold text-xs sm:text-sm">
+          Total: 20 Marks
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-6">
+        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-center">
+            <div class="text-xs sm:text-sm font-semibold text-slate-500">Multiple Choice</div>
+            <div class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">5 Marks</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-center">
+            <div class="text-xs sm:text-sm font-semibold text-slate-500">True or False</div>
+            <div class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">5 Marks</div>
+          </div>
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 text-center">
+            <div class="text-xs sm:text-sm font-bold text-emerald-800">Create a Folder Lab</div>
+            <div class="text-base sm:text-lg font-extrabold text-emerald-700 mt-1">5 Marks</div>
+          </div>
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 text-center">
+            <div class="text-xs sm:text-sm font-bold text-emerald-800">Folder Contents Lab</div>
+            <div class="text-base sm:text-lg font-extrabold text-emerald-700 mt-1">5 Marks</div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="studentName" class="block text-sm font-extrabold text-slate-800 mb-2">
+              Student Name <span class="font-ar font-semibold text-slate-500">(اسم الطالب)</span> <span class="text-rose-600">*</span>
+            </label>
+            <input type="text" id="studentName" placeholder="Enter your full name / اكتب اسمك..."
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition text-sm sm:text-base font-medium" />
+          </div>
+          <div>
+            <label for="studentClass" class="block text-sm font-extrabold text-slate-800 mb-2">
+              Class / Group <span class="font-ar font-semibold text-slate-500">(الفصل)</span> <span class="text-rose-600">*</span>
+            </label>
+            <input type="text" id="studentClass" placeholder="e.g. 5/1 or 5/2"
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition text-sm sm:text-base font-medium" />
+          </div>
+        </div>
+
+        <div id="step1Error" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold">
+          Please enter both your full name and class before starting the exam. / من فضلك اكتب اسمك وفصلك أولاً للدخول إلى الامتحان.
+        </div>
+
+        <button type="button" onclick="startExam()"
+          class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-emerald-900/20 flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>Start Exam</span>
+          <span class="font-ar font-bold text-emerald-100">/ ابدأ الامتحان</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg>
+        </button>
+      </div>
+    </section>
+
+    <form id="step2Exam" class="hidden space-y-6">
+
+      <div class="bg-[#131e32] border border-slate-700/80 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="text-slate-300 font-semibold">Student: <span id="activeStudentName" class="text-white font-extrabold"></span></div>
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 font-bold">Class: <span id="activeStudentClass"></span></span>
+          <button type="button" onclick="backToStep1()" class="text-slate-400 hover:text-white underline font-semibold cursor-pointer">Edit Info</button>
+        </div>
+      </div>
+
+      <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <div class="bg-[#0f172a] px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h2 class="text-white font-extrabold text-base sm:text-lg">Part 1: Choose the Correct Answer</h2>
+          <span class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 text-xs font-extrabold shrink-0 whitespace-nowrap">5 Marks</span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">1.</span> You can reach information easily and quickly by scanning a code with a camera phone. Which one is it?
+              </p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+                يمكنك الوصول إلى المعلومات بسهولة وسرعة عن طريق مسح كود بكاميرا الهاتف. ما هو؟ (أ) رمز الاستجابة السريع QR Code (ب) المكتبات Libraries (ج) زر Button
+              </p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q1" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>QR Code</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q1" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Libraries</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q1" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Button</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">2.</span> Which input device is used to save images and documents on a computer?
+              </p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+                أي وحدة إدخال تُستخدم لحفظ الصور والمستندات على الكمبيوتر؟ (أ) لوحة المفاتيح Keyboard (ب) الماسح الضوئي Scanner (ج) الميكروفون Microphone
+              </p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q2" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Keyboard</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q2" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Scanner</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q2" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Microphone</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">3.</span> Which one is the main place for saving files on the computer, with a very large storage capacity?
+              </p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+                أيٌّ من الآتي هو المكان الرئيسي لحفظ الملفات على الكمبيوتر وله سعة تخزينية كبيرة جداً؟ (أ) القرص الصلب HDD (ب) الفلاشة Flash memory (ج) كاميرا الويب Web camera
+              </p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q3" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>A hard disk drive (HDD)</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q3" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>A flash memory</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q3" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>A web camera</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">4.</span> After you type the name of the new folder, which key do you press to confirm the name?
+              </p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+                بعد كتابة اسم المجلد الجديد، أي مفتاح تضغط عليه لتأكيد الاسم؟ (أ) Enter (ب) Shift (ج) Space
+              </p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q4" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Enter</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q4" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Shift</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q4" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Space</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">5.</span> A folder that is inside another folder is called a:
+              </p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+                المجلد الذي يوجد داخل مجلد آخر يُسمى: (أ) ملف رئيسي Main folder (ب) ملف فرعي Subfolder (ج) زر Button
+              </p>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q5" value="a" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Main folder</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q5" value="b" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Subfolder</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 cursor-pointer text-sm font-semibold transition">
+                <input type="radio" name="q5" value="c" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>Button</span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <div class="bg-[#0f172a] px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h2 class="text-white font-extrabold text-base sm:text-lg">Part 2: Put (✓) True or (✗) False</h2>
+          <span class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 text-xs font-extrabold shrink-0 whitespace-nowrap">5 Marks</span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">1.</span> A flash memory is a small portable device that can be connected to the computer to save and transfer files.
+              </p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+                الفلاشة Flash memory جهاز صغير محمول يمكن توصيله بالكمبيوتر لحفظ الملفات ونقلها.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q6" value="T" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>✓ True</span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q6" value="F" onchange="updateProgress()" class="w-4 h-4 accent-rose-600" />
+                <span>✗ False</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">2.</span> Using a flash memory from someone you don't know is safe, because a flash memory can never carry viruses.
+              </p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+                استخدام فلاشة من شخص لا تعرفه آمن، لأن الفلاشة لا يمكن أن تنقل فيروسات.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q7" value="T" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>✓ True</span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q7" value="F" onchange="updateProgress()" class="w-4 h-4 accent-rose-600" />
+                <span>✗ False</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">3.</span> Organizing information on the computer is like organizing books in a library.
+              </p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+                تنظيم المعلومات على الكمبيوتر يشبه تنظيم الكتب في المكتبة.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q8" value="T" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>✓ True</span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q8" value="F" onchange="updateProgress()" class="w-4 h-4 accent-rose-600" />
+                <span>✗ False</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">4.</span> A main folder can contain only one subfolder, and nothing else.
+              </p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+                الملف الرئيسي Main folder يمكن أن يحتوي على ملف فرعي واحد فقط، ولا شيء غيره.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q9" value="T" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>✓ True</span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q9" value="F" onchange="updateProgress()" class="w-4 h-4 accent-rose-600" />
+                <span>✗ False</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">5.</span> A web camera is one of the input devices (accessories) that can be connected to the computer.
+              </p>
+              <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+                كاميرا الويب Web camera من وحدات الإدخال (الأجهزة الملحقة) التي يمكن توصيلها بالكمبيوتر.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q10" value="T" onchange="updateProgress()" class="w-4 h-4 accent-emerald-600" />
+                <span>✓ True</span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-rose-500 cursor-pointer font-bold text-sm transition">
+                <input type="radio" name="q10" value="F" onchange="updateProgress()" class="w-4 h-4 accent-rose-600" />
+                <span>✗ False</span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <div class="bg-gradient-to-r from-[#0f292e] to-[#065f46] px-5 py-4 flex items-center justify-between">
+          <div>
+            <h2 class="text-white font-extrabold text-base sm:text-lg">Part 3: Practical Simulation — Create a New Folder</h2>
+            <p class="font-ar text-emerald-300 text-xs font-semibold" dir="rtl">محاكاة عملية: إنشاء مجلد جديد خطوة بخطوة (كل خطوة درجة)</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold shrink-0 whitespace-nowrap">5 Marks</span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4">
+          <div>
+            <p class="font-bold text-slate-900 text-sm sm:text-base">
+              Work on the desktop below. Create a new folder called <strong>Math Homework</strong> by doing the five steps yourself, in order: right-click on the empty space, choose New, choose Folder, type the name, then press Enter.
+            </p>
+            <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+              اعمل على سطح المكتب بالأسفل، وأنشئ مجلداً جديداً باسم «Math Homework» بنفسك وبالترتيب: اضغط بالزر الأيمن على مساحة فارغة، اختر New، ثم Folder، اكتب الاسم، ثم اضغط Enter. كل خطوة صحيحة = درجة.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-5 gap-1.5 text-center">
+            <div id="simStep1" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">1<br />Right-click</div>
+            <div id="simStep2" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">2<br />New</div>
+            <div id="simStep3" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">3<br />Folder</div>
+            <div id="simStep4" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">4<br />Name</div>
+            <div id="simStep5" class="rounded-xl border border-slate-200 bg-slate-100 px-1 py-2 text-[10px] font-extrabold text-slate-500 leading-tight">5<br />Enter</div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border border-slate-300">
+            <div class="bg-[#0f172a] px-4 py-2.5 flex items-center justify-between gap-2">
+              <span class="text-white font-extrabold text-xs sm:text-sm">Desktop</span>
+              <span id="deskHint" class="text-emerald-400 text-[10px] sm:text-xs font-bold text-right">Step 1: right-click on empty space</span>
+            </div>
+
+            <div class="bg-[#1b2a41] p-3 space-y-3">
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="deskIconTap()" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
+                  <span class="text-slate-200"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>
+                  <span class="text-[10px] font-bold text-slate-200">Documents</span>
+                </button>
+                <button type="button" onclick="deskIconTap()" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
+                  <span class="text-slate-200"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path></svg></span>
+                  <span class="text-[10px] font-bold text-slate-200">Recycle Bin</span>
+                </button>
+              </div>
+
+              <button type="button" id="deskEmpty" onclick="deskRightClick()"
+                class="w-full h-36 rounded-xl border-2 border-dashed border-slate-500 hover:border-emerald-400 hover:bg-white/5 transition cursor-pointer flex flex-col items-center justify-center gap-1 px-3">
+                <span class="text-emerald-300"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6"></rect><path d="M12 7v4"></path></svg></span>
+                <span class="text-[11px] font-bold text-slate-300 text-center leading-snug">Empty space — tap here to right-click<br />مساحة فارغة: اضغط هنا بالزر الأيمن</span>
+              </button>
+
+              <div id="newFolderIcon" class="hidden items-center gap-2 p-2 rounded-xl bg-white/10 border border-emerald-400/50">
+                <span class="text-amber-300"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>
+                <span id="newFolderLabel" class="text-[11px] font-extrabold text-emerald-300">New folder</span>
+              </div>
+            </div>
+
+            <div id="contextMenu" class="hidden border-t border-slate-300 bg-white p-1.5">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2 py-1">Menu</div>
+              <div class="grid grid-cols-2 gap-1">
+                <button type="button" onclick="contextPick('open')" class="text-left px-3 py-2 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">Open</button>
+                <button type="button" onclick="contextPick('new')" class="text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-xs font-extrabold text-slate-900 cursor-pointer">New ▸</button>
+                <button type="button" onclick="contextPick('rename')" class="text-left px-3 py-2 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">Rename</button>
+                <button type="button" onclick="contextPick('delete')" class="text-left px-3 py-2 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">Delete</button>
+              </div>
+            </div>
+
+            <div id="newMenu" class="hidden border-t border-slate-300 bg-white p-1.5">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2 py-1">New ▸</div>
+              <div class="grid grid-cols-2 gap-1">
+                <button type="button" onclick="newPick('folder')" class="text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-xs font-extrabold text-slate-900 cursor-pointer"><span class="inline-block align-middle mr-1 text-amber-500"><svg class="w-4 h-4 inline" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>Folder</button>
+                <button type="button" onclick="newPick('shortcut')" class="text-left px-3 py-2 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">Shortcut</button>
+                <button type="button" onclick="newPick('text')" class="text-left px-3 py-2 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">Text Document</button>
+                <button type="button" onclick="newPick('image')" class="text-left px-3 py-2 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">Bitmap image</button>
+              </div>
+            </div>
+
+            <div id="renameArea" class="hidden border-t border-slate-300 bg-slate-50 p-3 space-y-2">
+              <label for="folderNameInput" class="block text-[11px] font-extrabold text-slate-700">
+                Folder name / اسم المجلد:
+              </label>
+              <input type="text" id="folderNameInput" oninput="nameTyped()" placeholder="Type the name here... e.g. Math Homework"
+                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:border-emerald-600" />
+              <button type="button" id="enterKey" onclick="enterPress()"
+                class="w-full px-4 py-3 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-emerald-400 font-extrabold text-sm transition cursor-pointer">
+                ⏎ Enter — press to confirm the name / اضغط Enter لتأكيد الاسم
+              </button>
+            </div>
+          </div>
+
+          <div id="simAStatus" class="p-3 rounded-xl bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-semibold">
+            Status: 0 of 5 steps done. Start with step 1.
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+        <div class="bg-gradient-to-r from-[#0f292e] to-[#065f46] px-5 py-4 flex items-center justify-between">
+          <div>
+            <h2 class="text-white font-extrabold text-base sm:text-lg">Part 4: Practical Simulation — Inside the Folder</h2>
+            <p class="font-ar text-emerald-300 text-xs font-semibold" dir="rtl">محاكاة عملية: داخل المجلد (صور وفيديوهات ومجلدات فرعية)</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold shrink-0 whitespace-nowrap">5 Marks</span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4">
+          <div>
+            <p class="font-bold text-slate-900 text-sm sm:text-base">
+              The main folder <strong>Family Photos</strong> is open and holds five items: images, videos and a subfolder. Tap an item, then tap the place where it belongs. Each correct place is one mark.
+            </p>
+            <p class="font-ar text-slate-600 text-xs sm:text-sm font-semibold mt-1" dir="rtl">
+              المجلد الرئيسي «Family Photos» مفتوح ويحتوي على خمسة عناصر: صور وفيديوهات ومجلد فرعي. اضغط على العنصر ثم اضغط على المكان الصحيح له. كل وضع صحيح = درجة. لاحظ أن المجلد الرئيسي يحتوي على ملفات ومجلدات فرعية معاً.
+            </p>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border border-slate-300">
+            <div class="bg-[#0f172a] px-4 py-2.5 flex items-center justify-between gap-2">
+              <span class="text-white font-extrabold text-xs sm:text-sm"><span class="inline-block align-middle mr-1 text-amber-300"><svg class="w-4 h-4 inline" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>Family Photos <span class="text-emerald-400 text-[10px] font-bold">(main folder)</span></span>
+              <span id="folderCounter" class="text-slate-300 text-[10px] sm:text-xs font-bold">0 of 5 placed</span>
+            </div>
+
+            <div class="p-3 space-y-3 bg-white">
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" onclick="placeInto('photos')" id="zonePhotos"
+                  class="rounded-xl border-2 border-slate-200 bg-slate-50 px-1 py-2.5 text-center hover:border-emerald-500 transition cursor-pointer">
+                  <div class="text-emerald-600 flex justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div>
+                  <div class="text-[10px] font-extrabold text-slate-700 mt-1 leading-tight">Photos<br />subfolder</div>
+                </button>
+                <button type="button" onclick="placeInto('videos')" id="zoneVideos"
+                  class="rounded-xl border-2 border-slate-200 bg-slate-50 px-1 py-2.5 text-center hover:border-emerald-500 transition cursor-pointer">
+                  <div class="text-emerald-600 flex justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div>
+                  <div class="text-[10px] font-extrabold text-slate-700 mt-1 leading-tight">Videos<br />subfolder</div>
+                </button>
+                <button type="button" onclick="placeInto('main')" id="zoneMain"
+                  class="rounded-xl border-2 border-slate-200 bg-slate-50 px-1 py-2.5 text-center hover:border-emerald-500 transition cursor-pointer">
+                  <div class="text-emerald-600 flex justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 13h6"></path></svg></div>
+                  <div class="text-[10px] font-extrabold text-slate-700 mt-1 leading-tight">Keep in<br />main folder</div>
+                </button>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Items inside the main folder</div>
+
+                <button type="button" onclick="selectItem('i1')" id="item-i1"
+                  class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+                  <span class="text-sky-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 17-5-5-6 6"></path></svg></span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-xs font-extrabold text-slate-900">beach.jpg</span>
+                    <span class="block text-[10px] font-semibold text-slate-500">Image file / ملف صورة</span>
+                  </span>
+                  <span id="itemMark-i1" class="shrink-0 text-[10px] font-extrabold text-slate-400">tap</span>
+                </button>
+
+                <button type="button" onclick="selectItem('i2')" id="item-i2"
+                  class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+                  <span class="text-violet-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"></rect><path d="m15 12 6-4v8z"></path></svg></span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-xs font-extrabold text-slate-900">birthday.mp4</span>
+                    <span class="block text-[10px] font-semibold text-slate-500">Video file / ملف فيديو</span>
+                  </span>
+                  <span id="itemMark-i2" class="shrink-0 text-[10px] font-extrabold text-slate-400">tap</span>
+                </button>
+
+                <button type="button" onclick="selectItem('i3')" id="item-i3"
+                  class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+                  <span class="text-amber-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-xs font-extrabold text-slate-900">School Work</span>
+                    <span class="block text-[10px] font-semibold text-slate-500">Subfolder / مجلد فرعي</span>
+                  </span>
+                  <span id="itemMark-i3" class="shrink-0 text-[10px] font-extrabold text-slate-400">tap</span>
+                </button>
+
+                <button type="button" onclick="selectItem('i4')" id="item-i4"
+                  class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+                  <span class="text-sky-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 17-5-5-6 6"></path></svg></span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-xs font-extrabold text-slate-900">summer.png</span>
+                    <span class="block text-[10px] font-semibold text-slate-500">Image file / ملف صورة</span>
+                  </span>
+                  <span id="itemMark-i4" class="shrink-0 text-[10px] font-extrabold text-slate-400">tap</span>
+                </button>
+
+                <button type="button" onclick="selectItem('i5')" id="item-i5"
+                  class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+                  <span class="text-violet-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"></rect><path d="m15 12 6-4v8z"></path></svg></span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-xs font-extrabold text-slate-900">trip.mov</span>
+                    <span class="block text-[10px] font-semibold text-slate-500">Video file / ملف فيديو</span>
+                  </span>
+                  <span id="itemMark-i5" class="shrink-0 text-[10px] font-extrabold text-slate-400">tap</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="simBStatus" class="p-3 rounded-xl bg-slate-200/70 text-slate-700 text-xs sm:text-sm font-semibold">
+            Status: tap an item first, then tap its place.
+          </div>
+        </div>
+      </section>
+
+      <button type="submit"
+        class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-base sm:text-lg shadow-xl shadow-emerald-950/40 transition cursor-pointer">
+        Submit Exam &amp; View Score / تسليم الاختبار وعرض النتيجة
+      </button>
+    </form>
+
+    <section id="step3Result" class="hidden bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-gradient-to-br from-[#0f292e] via-[#0d3b36] to-[#065f46] px-6 py-8 text-center text-white">
+        <div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mx-auto mb-4 shadow-lg">
+          <svg class="w-9 h-9 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="6"></circle>
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+          </svg>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">Exam Submitted<br />Successfully!</h2>
+        <p class="font-ar text-emerald-300 font-bold text-sm sm:text-base mt-2" dir="rtl">تم تسليم الاختبار وتسجيل نتيجتك بنجاح</p>
+      </div>
+
+      <div class="p-6 sm:p-8 text-center space-y-6">
+        <div>
+          <h3 id="resStudentName" class="text-2xl sm:text-3xl font-extrabold text-slate-900"></h3>
+          <p class="text-emerald-700 font-extrabold text-sm sm:text-base mt-1">Class: <span id="resStudentClass"></span></p>
+        </div>
+
+        <div class="rounded-3xl border-2 border-emerald-200 bg-emerald-50/30 p-5 sm:p-6 space-y-4">
+          <div class="text-xs tracking-widest uppercase font-extrabold text-slate-500">TOTAL SCORE</div>
+          <div class="text-4xl sm:text-5xl font-black text-emerald-600">
+            <span id="resScoreValue">0</span>
+            <span class="text-2xl sm:text-3xl text-slate-400 font-extrabold">/ 20</span>
+          </div>
+          <div class="text-sm sm:text-base font-extrabold text-slate-800">Percentage: <span id="resPercentage">0%</span></div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+            <div class="bg-white rounded-2xl border border-slate-200 p-3">
+              <div class="text-[11px] font-bold text-slate-500">Multiple Choice</div>
+              <div id="resMcq" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 5</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3">
+              <div class="text-[11px] font-bold text-slate-500">True / False</div>
+              <div id="resTf" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 5</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3">
+              <div class="text-[11px] font-bold text-slate-500">Create Folder</div>
+              <div id="resSimA" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 5</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3">
+              <div class="text-[11px] font-bold text-slate-500">Folder Contents</div>
+              <div id="resSimB" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">0 / 5</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="googleFormBanner" class="rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3.5 flex items-center justify-center gap-3 text-emerald-800">
+          <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>
+          </div>
+          <div class="text-xs sm:text-sm font-extrabold text-left">
+            <div>Score recorded successfully in Google Form! /</div>
+            <div class="font-ar text-right" dir="rtl">تم تسجيل الدرجة بنجاح</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * Google Forms Integration Configuration for Grade 5
+     * Form: "Ict5 tests "  ->  responses sheet: "Ict5 tests  (الردود)" (tab: ردود النموذج 1)
+     * Verified from the live form on 2026-12-16: published id, and the linked spreadsheet id
+     * inside the form editor data. Questions: Student Name, Class, Score.
+     */
+    const GOOGLE_FORM_CONFIG = {
+      enabled: true,
+      actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeDewkmhUngyntqfBweRiSZJGhFvXK-GxI80iNbb1Izh_aaUg/formResponse",
+      entries: {
+        studentName: "entry.151874635",
+        studentClass: "entry.1437957044",
+        score: "entry.467006984"
+      }
+    };
+
+    const TOTAL_STEPS = 12;
+    const MAX_SCORE = 20;
+
+    /* ---------------- Step 1 <-> Step 2 ---------------- */
+
+    function startExam() {
+      try {
+        const nameVal = document.getElementById("studentName").value.trim();
+        const classVal = document.getElementById("studentClass").value.trim();
+        const errorBox = document.getElementById("step1Error");
+
+        if (!nameVal || !classVal) {
+          errorBox.classList.remove("hidden");
+          return;
+        }
+
+        errorBox.classList.add("hidden");
+        document.getElementById("activeStudentName").textContent = nameVal;
+        document.getElementById("activeStudentClass").textContent = classVal;
+
+        document.getElementById("step1Card").classList.add("hidden");
+        document.getElementById("step2Exam").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error("Error in startExam:", err);
+      }
+    }
+
+    function backToStep1() {
+      document.getElementById("step2Exam").classList.add("hidden");
+      document.getElementById("step1Card").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ---------------- Practical Lab 1: create a new folder ---------------- */
+
+    const SIMA_LABELS = ["Right-click", "New", "Folder", "Name", "Enter"];
+    const SIMA_HINTS = [
+      "Step 1: right-click on empty space",
+      "Step 2: choose New from the menu",
+      "Step 3: choose Folder",
+      "Step 4: type the folder name",
+      "Step 5: press Enter to confirm",
+      "Done ✓ folder created"
+    ];
+    let simAStep = 0;
+
+    function markSimStep(n) {
+      const el = document.getElementById("simStep" + n);
+      el.className = "rounded-xl border border-emerald-400 bg-emerald-100 px-1 py-2 text-[10px] font-extrabold text-emerald-900 leading-tight";
+      el.innerHTML = "✓<br>" + SIMA_LABELS[n - 1];
+    }
+
+    function simANote(message, ok) {
+      const box = document.getElementById("simAStatus");
+      box.className = ok
+        ? "p-3 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs sm:text-sm font-extrabold"
+        : "p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs sm:text-sm font-semibold";
+      box.textContent = message;
+    }
+
+    function deskIconTap() {
+      simANote("You tapped an icon, which only selects it. To create a folder, right-click on an empty space first (step 1).", false);
+    }
+
+    function deskRightClick() {
+      try {
+        if (simAStep === 0) {
+          simAStep = 1;
+          markSimStep(1);
+          simANote("✓ Step 1 done: the menu appeared. Now choose New (step 2).", true);
+        }
+        document.getElementById("contextMenu").classList.remove("hidden");
+        document.getElementById("deskHint").textContent = SIMA_HINTS[Math.min(simAStep, 5)];
+      } catch (err) {
+        console.error("Error in deskRightClick:", err);
+      }
+    }
+
+    function contextPick(kind) {
+      try {
+        if (simAStep === 0) {
+          simANote("Right-click on the empty space first, so the menu can appear (step 1).", false);
+          return;
+        }
+        if (kind !== "new") {
+          simANote("That is not the command for a new folder. In the menu, choose New.", false);
+          return;
+        }
+        if (simAStep === 1) {
+          simAStep = 2;
+          markSimStep(2);
+          simANote("✓ Step 2 done: the New menu opened. Now choose Folder (step 3).", true);
+        }
+        document.getElementById("newMenu").classList.remove("hidden");
+        document.getElementById("deskHint").textContent = SIMA_HINTS[Math.min(simAStep, 5)];
+      } catch (err) {
+        console.error("Error in contextPick:", err);
+      }
+    }
+
+    function newPick(kind) {
+      try {
+        if (simAStep < 2) {
+          simANote("Choose New from the menu first (step 2).", false);
+          return;
+        }
+        if (kind !== "folder") {
+          simANote("That creates a different item, not a folder. Choose Folder.", false);
+          return;
+        }
+        if (simAStep === 2) {
+          simAStep = 3;
+          markSimStep(3);
+          simANote("✓ Step 3 done: a new folder appeared with the name New folder. Now type your own name (step 4).", true);
+        }
+        document.getElementById("contextMenu").classList.add("hidden");
+        document.getElementById("newMenu").classList.add("hidden");
+        document.getElementById("newFolderIcon").classList.remove("hidden");
+        document.getElementById("newFolderIcon").classList.add("flex");
+        document.getElementById("renameArea").classList.remove("hidden");
+        document.getElementById("deskHint").textContent = SIMA_HINTS[Math.min(simAStep, 5)];
+        document.getElementById("folderNameInput").focus();
+      } catch (err) {
+        console.error("Error in newPick:", err);
+      }
+    }
+
+    function nameTyped() {
+      try {
+        const value = document.getElementById("folderNameInput").value.trim();
+        const label = document.getElementById("newFolderLabel");
+        if (value) label.textContent = value;
+        if (value && simAStep === 3) {
+          simAStep = 4;
+          markSimStep(4);
+          simANote("✓ Step 4 done: the name is typed. Now press Enter to confirm it (step 5).", true);
+          document.getElementById("deskHint").textContent = SIMA_HINTS[4];
+        }
+      } catch (err) {
+        console.error("Error in nameTyped:", err);
+      }
+    }
+
+    function enterPress() {
+      try {
+        const value = document.getElementById("folderNameInput").value.trim();
+        if (simAStep < 4) {
+          simANote("Type the folder name first (step 4), then press Enter.", false);
+          return;
+        }
+        if (!value) {
+          simANote("The name is empty. Type a name first (step 4), then press Enter.", false);
+          return;
+        }
+        if (simAStep === 4) {
+          simAStep = 5;
+          markSimStep(5);
+        }
+        document.getElementById("newFolderLabel").textContent = value;
+        document.getElementById("deskHint").textContent = SIMA_HINTS[5];
+        simANote('✓ Folder created: "' + value + '". All 5 steps are done (5 / 5 marks).', true);
+        updateProgress();
+      } catch (err) {
+        console.error("Error in enterPress:", err);
+      }
+    }
+
+    /* ---------------- Practical Lab 2: inside the folder ---------------- */
+
+    const ITEM_KEY = { i1: "photos", i2: "videos", i3: "main", i4: "photos", i5: "videos" };
+    const ITEM_NAME = {
+      i1: "beach.jpg (image)",
+      i2: "birthday.mp4 (video)",
+      i3: "School Work (subfolder)",
+      i4: "summer.png (image)",
+      i5: "trip.mov (video)"
+    };
+    const ITEM_WHY = {
+      i1: "it is an image file, so it belongs in the Photos subfolder",
+      i2: "it is a video file, so it belongs in the Videos subfolder",
+      i3: "it is a subfolder, so it stays inside the main folder with the other subfolders",
+      i4: "it is an image file, so it belongs in the Photos subfolder",
+      i5: "it is a video file, so it belongs in the Videos subfolder"
+    };
+    const ZONE_NAME = { photos: "Photos subfolder", videos: "Videos subfolder", main: "main folder" };
+
+    const placement = {};
+    let selectedItem = null;
+
+    function selectItem(id) {
+      try {
+        selectedItem = id;
+        ["i1", "i2", "i3", "i4", "i5"].forEach((key) => {
+          const el = document.getElementById("item-" + key);
+          if (!el) return;
+          const base = "w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 bg-white text-left transition cursor-pointer";
+          el.className = key === id
+            ? "w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-left transition cursor-pointer"
+            : base + (placement[key] ? " border-slate-200" : " border-slate-200");
+        });
+        const box = document.getElementById("simBStatus");
+        box.className = "p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-xs sm:text-sm font-semibold";
+        box.textContent = "Selected: " + ITEM_NAME[id] + ". Now tap the place where it belongs.";
+      } catch (err) {
+        console.error("Error in selectItem:", err);
+      }
+    }
+
+    function placeInto(zone) {
+      try {
+        const box = document.getElementById("simBStatus");
+        if (!selectedItem) {
+          box.className = "p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs sm:text-sm font-semibold";
+          box.textContent = "Tap one of the items first, then tap its place.";
+          return;
+        }
+
+        const id = selectedItem;
+        placement[id] = zone;
+        const correct = ITEM_KEY[id] === zone;
+
+        const row = document.getElementById("item-" + id);
+        row.className = correct
+          ? "w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-left transition cursor-pointer"
+          : "w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-rose-400 bg-rose-50 text-left transition cursor-pointer";
+
+        const mark = document.getElementById("itemMark-" + id);
+        mark.className = correct
+          ? "shrink-0 text-[10px] font-extrabold text-emerald-700"
+          : "shrink-0 text-[10px] font-extrabold text-rose-700";
+        mark.textContent = correct ? "✓ in " + ZONE_NAME[zone].replace(" subfolder", "") : "✗ try again";
+
+        const done = Object.keys(placement).length;
+        document.getElementById("folderCounter").textContent = done + " of 5 placed";
+
+        if (correct) {
+          box.className = "p-3 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs sm:text-sm font-extrabold";
+          box.textContent = "✓ Correct: " + ITEM_NAME[id] + " goes in the " + ZONE_NAME[zone] + ", because " + ITEM_WHY[id] + ".";
+        } else {
+          box.className = "p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs sm:text-sm font-extrabold";
+          box.textContent = "✗ Not this place: " + ITEM_NAME[id] + " should go in another place, because " + ITEM_WHY[id] + ". You can choose again.";
+        }
+
+        selectedItem = null;
+        ["i1", "i2", "i3", "i4", "i5"].forEach((key) => {
+          const el = document.getElementById("item-" + key);
+          if (!el) return;
+          el.className = "w-full flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer";
+        });
+
+        updateProgress();
+      } catch (err) {
+        console.error("Error in placeInto:", err);
+      }
+    }
+
+    function scoreFolderContents() {
+      let right = 0;
+      Object.keys(ITEM_KEY).forEach((id) => {
+        if (placement[id] === ITEM_KEY[id]) right += 1;
+      });
+      return right;
+    }
+
+    /* ---------------- Progress bar ---------------- */
+
+    function updateProgress() {
+      try {
+        const radioNames = ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10"];
+        let completed = 0;
+
+        radioNames.forEach((name) => {
+          if (document.querySelector('input[name="' + name + '"]:checked')) completed += 1;
+        });
+
+        if (simAStep > 0) completed += 1;
+        if (Object.keys(ITEM_KEY).every((id) => placement[id])) completed += 1;
+
+        const pct = Math.round((completed / TOTAL_STEPS) * 100);
+        document.getElementById("progressBarFill").style.width = pct + "%";
+        document.getElementById("progressCounter").textContent = completed + " / " + TOTAL_STEPS;
+      } catch (err) {
+        console.error("Error in updateProgress:", err);
+      }
+    }
+
+    /* ---------------- Grading and submit ---------------- */
+
+    document.getElementById("step2Exam").addEventListener("submit", function (e) {
+      e.preventDefault();
+      try {
+        const studentName = document.getElementById("studentName").value.trim();
+        const studentClass = document.getElementById("studentClass").value.trim();
+
+        const mcqKey = { q1: "a", q2: "b", q3: "a", q4: "a", q5: "b" };
+        const tfKey = { q6: "T", q7: "F", q8: "T", q9: "F", q10: "T" };
+
+        let mcqScore = 0;
+        Object.keys(mcqKey).forEach((q) => {
+          const checked = document.querySelector('input[name="' + q + '"]:checked');
+          if (checked && checked.value === mcqKey[q]) mcqScore += 1;
+        });
+
+        let tfScore = 0;
+        Object.keys(tfKey).forEach((q) => {
+          const checked = document.querySelector('input[name="' + q + '"]:checked');
+          if (checked && checked.value === tfKey[q]) tfScore += 1;
+        });
+
+        const simAScore = simAStep;
+        const simBScore = scoreFolderContents();
+
+        const theoryScore = mcqScore + tfScore;
+        const totalScore = theoryScore + simAScore + simBScore;
+        const percentage = Math.round((totalScore / MAX_SCORE) * 100);
+
+        document.getElementById("progressBarFill").style.width = "100%";
+        document.getElementById("progressCounter").textContent = TOTAL_STEPS + " / " + TOTAL_STEPS;
+
+        document.getElementById("resStudentName").textContent = studentName;
+        document.getElementById("resStudentClass").textContent = studentClass;
+        document.getElementById("resScoreValue").textContent = totalScore;
+        document.getElementById("resPercentage").textContent = percentage + "%";
+        document.getElementById("resMcq").textContent = mcqScore + " / 5";
+        document.getElementById("resTf").textContent = tfScore + " / 5";
+        document.getElementById("resSimA").textContent = simAScore + " / 5";
+        document.getElementById("resSimB").textContent = simBScore + " / 5";
+
+        if (GOOGLE_FORM_CONFIG.enabled) {
+          const payload = new URLSearchParams();
+          payload.append(GOOGLE_FORM_CONFIG.entries.studentName, studentName);
+          payload.append(GOOGLE_FORM_CONFIG.entries.studentClass, studentClass);
+          payload.append(
+            GOOGLE_FORM_CONFIG.entries.score,
+            totalScore + " / " + MAX_SCORE + " (" + percentage + "%) - Theory: " + theoryScore + "/10 | Create Folder: " + simAScore + "/5 | Folder Contents: " + simBScore + "/5"
+          );
+
+          fetch(GOOGLE_FORM_CONFIG.actionUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: payload.toString()
+          }).catch((err) => console.error("Google Form sync error:", err));
+        }
+
+        document.getElementById("step2Exam").classList.add("hidden");
+        document.getElementById("step3Result").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error("Error submitting exam:", err);
+      }
+    });
+  </script>
+</body>
+</html>
