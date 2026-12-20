@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>خامسة ابتدائي • الوحدة الأولى • الدرس الأول | Accessories Devices of the Computer</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{overflow-x:clip;max-width:100%}
+body{margin:0;background:#0b1320;color:#0f172a;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;-webkit-tap-highlight-color:transparent}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+button{font-family:inherit}
+input,textarea{font-family:inherit}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:#0f172a;border-bottom:1px solid #1e293b;padding:12px 14px}
+.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.badge{width:40px;height:40px;border-radius:12px;background:#059669;display:grid;place-items:center;flex:none}
+.badge svg{width:22px;height:22px}
+.hd{flex:1;min-width:0}
+.hd h1{margin:0;font-size:14px;font-weight:800;color:#fff;line-height:1.35}
+.hd .sub{font-size:11px;color:#6ee7b7;font-weight:700;margin-top:1px}
+.pill{background:#064e3b;border:1px solid #059669;color:#6ee7b7;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.prog{margin-top:10px;display:flex;align-items:center;gap:9px;max-width:760px;margin-inline:auto}
+.prog .bar{flex:1;height:9px;border-radius:999px;background:#1e293b;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34d399,#059669);transition:width .35s}
+.prog .c{font-size:11px;font-weight:900;color:#34d399}
+
+/* layout */
+.wrap{max-width:760px;margin:0 auto;padding:16px 12px 40px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:24px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(0,0,0,.9);margin-bottom:14px}
+.card-h{background:linear-gradient(135deg,#0f292e,#0d3b36 45%,#065f46);color:#fff;padding:18px 18px}
+.card-h h2{margin:0;font-size:19px;font-weight:900}
+.card-h h2 .en{font-size:13px;color:#6ee7b7;font-weight:800;display:inline-block;margin-inline-start:6px}
+.card-h p{margin:4px 0 0;font-size:12px;color:#6ee7b7;font-weight:700}
+.card-b{padding:16px}
+
+/* gate */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mk{border:1px solid #e2e8f0;background:#f8fafc;border-radius:16px;padding:10px 8px;text-align:center}
+.mk.hi{border-color:#a7f3d0;background:#ecfdf5}
+.mk .t{font-size:11px;font-weight:800;color:#475569;line-height:1.3}
+.mk.hi .t{color:#047857}
+.mk .v{font-size:15px;font-weight:900;margin-top:2px}
+.mk.hi .v{color:#047857}
+.field{margin-top:12px}
+.field label{display:block;font-size:12px;font-weight:800;color:#334155;margin-bottom:5px}
+.field input{width:100%;border:2px solid #e2e8f0;border-radius:14px;padding:12px;font-size:15px;font-weight:800;color:#0f172a;background:#fff}
+.field input:focus{outline:0;border-color:#059669;box-shadow:0 0 0 4px #d1fae5}
+.field input.bad{border-color:#e11d48;background:#fff1f2}
+.start{width:100%;margin-top:14px;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(180deg,#059669,#047857);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px}
+.start svg{width:18px;height:18px}
+.hint{font-size:11px;font-weight:700;color:#64748b;text-align:center;margin-top:8px}
+
+/* questions */
+.q{padding:14px 16px;border-bottom:1px solid #f1f5f9}
+.q:last-child{border-bottom:0}
+.q-h{display:flex;gap:9px;align-items:flex-start}
+.qn{width:30px;height:30px;border-radius:10px;background:#0f172a;color:#6ee7b7;font-size:12px;font-weight:900;display:grid;place-items:center;flex:none}
+.q-t{flex:1;min-width:0}
+.q-en{font-size:14px;font-weight:800;color:#0f172a;line-height:1.55;margin:0}
+.q-ar{font-size:12.5px;font-weight:700;color:#475569;line-height:1.75;margin:4px 0 0}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tf button{min-height:50px;display:flex;align-items:center;justify-content:center;gap:7px;background:#fff;border:2px solid #e2e8f0;border-radius:14px;font-size:14px;font-weight:900;color:#1e293b;cursor:pointer}
+.tf button .ar{font-size:11px;color:#64748b}
+.tf button.t.on{border-color:#059669;background:#ecfdf5;color:#065f46}
+.tf button.f.on{border-color:#e11d48;background:#fff1f2;color:#9f1239}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{display:flex;gap:9px;align-items:flex-start;background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:11px 12px;text-align:start;cursor:pointer}
+.opt .k{width:24px;height:24px;border-radius:8px;background:#f1f5f9;color:#334155;font-size:12px;font-weight:900;display:grid;place-items:center;flex:none}
+.opt .oe{display:block;font-size:13px;font-weight:800;color:#1e293b;direction:ltr;text-align:left}
+.opt .oa{display:block;font-size:11.5px;font-weight:700;color:#64748b;margin-top:2px}
+.opt.on{border-color:#059669;background:#ecfdf5}
+.opt.on .k{background:#059669;color:#fff}
+.opt{direction:ltr;text-align:left}
+.opt>span:last-child{flex:1;min-width:0}
+.opt .oa{direction:rtl;text-align:right}
+.qn,.num,.opt .k{font-feature-settings:"lnum" 1;font-variant-numeric:lining-nums tabular-nums}
+
+/* simulation tasks */
+.sim{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:12px;margin-top:12px}
+.sim-h{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.sim-h .t{font-size:13px;font-weight:900;color:#0f172a}
+.sim-h .t .en{font-size:11px;color:#64748b;font-weight:700;display:block}
+.sim-h .b{background:#0f172a;color:#6ee7b7;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.sim-h .b.full{background:#059669;color:#fff}
+.sim-note{font-size:11px;font-weight:700;color:#64748b;margin:6px 0 0}
+.pool{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;min-height:44px}
+.chip{background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:8px 11px;font-size:12.5px;font-weight:800;color:#0f172a;cursor:pointer;line-height:1.35}
+.chip.sel{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 3px #fde68a}
+.chip.done{border-color:#a7f3d0;background:#ecfdf5;color:#065f46;cursor:default}
+.chip.bad{animation:shake .35s}
+.chip .en{font-size:11px;color:#475569;display:block;font-weight:700}
+.bins{display:grid;gap:8px;margin-top:10px}
+.bin{border:2px dashed #cbd5e1;border-radius:14px;padding:9px 11px;background:#fff;cursor:pointer}
+.bin .bt{font-size:12px;font-weight:900;color:#334155}
+.bin .bt .en{font-size:10.5px;color:#64748b;font-weight:700;display:block}
+.bin .got{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.bin .got span{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:8px;padding:2px 7px;font-size:11px;font-weight:800}
+.bin.hot{border-color:#f59e0b;background:#fffbeb}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* submit */
+.submit{background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:16px;text-align:center;box-shadow:0 18px 40px -30px rgba(0,0,0,.9)}
+.submit button{width:100%;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(180deg,#059669,#047857);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px}
+.submit button svg{width:18px;height:18px}
+.submit .n{display:block;font-size:11px;font-weight:700;color:#64748b;margin-top:8px}
+
+/* result */
+#result{display:none}
+#result.on{display:block}
+.res-top{background:linear-gradient(135deg,#065f46,#0d3b36 55%,#0f292e);color:#fff;padding:22px 18px;text-align:center}
+.res-top .aw{width:56px;height:56px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center;margin:0 auto 8px}
+.res-top .aw svg{width:30px;height:30px;color:#6ee7b7}
+.res-top h2{margin:0;font-size:20px;font-weight:900}
+.res-top p{margin:4px 0 0;font-size:12px;color:#a7f3d0;font-weight:700}
+.res-name{font-size:17px;font-weight:900;text-align:center;margin-top:14px}
+.res-sub{font-size:12px;font-weight:700;color:#64748b;text-align:center}
+.score{margin:14px auto 0;max-width:320px;border:2px solid #a7f3d0;border-radius:20px;padding:14px;text-align:center;background:#f0fdf4}
+.score .l{font-size:11px;font-weight:900;color:#047857;letter-spacing:1px}
+.score .big{font-size:40px;font-weight:900;color:#047857;line-height:1.1}
+.score .big small{font-size:16px;color:#64748b}
+.score .pc{font-size:12px;font-weight:800;color:#334155}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.parts div{background:#fff;border:1px solid #e2e8f0;border-radius:11px;padding:6px}
+.parts span{display:block;font-size:10px;color:#64748b;font-weight:800}
+.parts b{font-size:13px;font-weight:900;color:#0f172a;display:block}
+.gfs{margin:12px 0 0;border-radius:14px;padding:10px 12px;font-size:12px;font-weight:800;display:flex;gap:8px;align-items:flex-start;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.gfs svg{width:16px;height:16px;flex:0 0 16px;margin-top:2px}
+.gfs.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.gfs.bad{background:#fff1f2;color:#9f1239;border-color:#fecdd3}
+.gfs .sub{display:block;font-size:11px;font-weight:700;margin-top:3px}
+.gfs{flex-wrap:wrap}
+.gfs #gf-retry{margin-top:8px;border:0;border-radius:10px;padding:8px 14px;font-size:12px;font-weight:900;color:#fff;background:#9f1239;cursor:pointer}
+
+/* review */
+.rev{padding:16px}
+.rev h3{margin:0 0 4px;font-size:16px;font-weight:900}
+.rev .lead{font-size:12px;font-weight:700;color:#64748b;margin:0 0 12px}
+.wrong{border:1px solid #fecdd3;background:#fff5f6;border-radius:16px;padding:12px;margin-bottom:10px}
+.wrong .tag{display:inline-block;background:#9f1239;color:#fff;font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px;margin-bottom:6px}
+.wrong .qq{font-size:13px;font-weight:800;color:#0f172a;margin:0}
+.wrong .qa{font-size:12px;font-weight:700;color:#475569;margin:3px 0 0}
+.wrong .line{font-size:12px;font-weight:800;margin-top:8px;display:flex;gap:6px;align-items:baseline}
+.wrong .line .lb{color:#64748b;flex:none}
+.wrong .mine{color:#9f1239;text-decoration:line-through}
+.wrong .ok{color:#047857}
+.wrong .why{font-size:11.5px;font-weight:700;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:7px 9px;margin-top:8px;line-height:1.7}
+.perfect{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:16px;padding:14px;text-align:center;font-size:13px;font-weight:900;color:#047857}
+footer{text-align:center;font-size:11px;font-weight:700;color:#64748b;padding:6px 12px 20px}
+footer b{color:#34d399}
+@media (min-width:640px){ .bins{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:430px){
+  .top-in{gap:8px}
+  .hd h1{font-size:12px;line-height:1.4}
+  .hd .sub{font-size:10px}
+  .pill{font-size:10px;padding:3px 8px}
+  .badge{width:34px;height:34px;border-radius:10px}
+  .badge svg{width:18px;height:18px}
+  .q{padding:13px 12px}
+  .q-en{font-size:13.5px}
+  .q-ar{font-size:12px}
+  .opt{padding:10px 11px}
+}
+
+/* ترقيم الأسئلة وحروف الاختيارات ناحية الشمال بجانب السؤال الإنجليزي */
+.q-h{direction:ltr}
+.q-ar{direction:rtl;text-align:right}
+.tf{direction:ltr}
+.opt{direction:ltr;text-align:left}
+.opt .oa{direction:rtl;text-align:right}
+.opt>span:not(.k){flex:1;min-width:0}
+.opt .k{text-transform:none;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+
+/* المهام العملية */
+.sim-h{direction:ltr}
+.sim-h .qn.task{width:auto;min-width:34px;padding:0 9px;height:30px;background:#059669;color:#fff;font-size:12px}
+.sim-t{flex:1;min-width:0}
+.sim-t .s-en{font-size:13.5px;font-weight:900;color:#0f172a;line-height:1.45}
+.sim-t .s-ar{font-size:12px;font-weight:700;color:#475569;direction:rtl;text-align:right;margin-top:2px}
+.story{display:flex;gap:10px;align-items:center;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:10px 12px;margin-top:10px}
+.story .av{font-size:28px;line-height:1;flex:none}
+.story .sa{font-size:12.5px;font-weight:800;color:#065f46;line-height:1.75;margin:0}
+.story .se{font-size:11.5px;font-weight:700;color:#047857;margin:2px 0 0;line-height:1.55}
+.sim-note{direction:rtl;text-align:right}
+.chip{display:flex;align-items:center;gap:9px;text-align:start;min-height:48px}
+.chip .ci{font-size:24px;line-height:1;flex:none}
+.chip .ct{display:block}
+.pool.wide{flex-direction:column;flex-wrap:nowrap}
+.pool.wide .chip{width:100%}
+.bin .bt{display:flex;align-items:center;gap:9px}
+.bin .bi{font-size:24px;line-height:1;flex:none}
+.bin{min-height:56px}
+.bins.flow{grid-template-columns:1fr!important;gap:4px}
+.flow-arrow{text-align:center;font-size:18px;color:#059669;font-weight:900;line-height:1}
+.sim-fb{margin:10px 0 0;font-size:12px;font-weight:800;border-radius:10px;padding:8px 10px;line-height:1.7}
+.sim-fb.ok{background:#ecfdf5;color:#047857}
+.sim-fb.no{background:#fff7ed;color:#9a3412}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H4z"/><path d="M8 9h8M8 13h5"/><path d="M12 17v3"/></svg>
+    </div>
+    <div class="hd">
+      <h1>Accessories Devices of the Computer — ملحقات جهاز الكمبيوتر</h1>
+      <div class="sub">خامسة ابتدائي • Unit One • Lesson 1</div>
+    </div>
+    <div class="pill num" id="hdr-total">25 Marks</div>
+  </div>
+  <div class="prog">
+    <div class="bar"><i id="prog-bar"></i></div>
+    <div class="c num"><span id="prog-done">0</span> / <span id="prog-total">25</span></div>
+  </div>
+</header>
+
+<main class="wrap" id="exam">
+
+  <section class="card" id="gate">
+    <div class="card-h">
+      <h2>بيانات الطالب <span class="en">Student Information</span></h2>
+      <p>مطلوبة لتسجيل الدرجة في الشيت</p>
+    </div>
+    <div class="card-b">
+      <div class="grid2">
+        <div class="mk"><div class="t">صح وخطأ<br><span class="en" style="font-size:10px">True / False</span></div><div class="v num">5</div></div>
+        <div class="mk"><div class="t">اختيار من متعدد<br><span class="en" style="font-size:10px">Multiple Choice</span></div><div class="v num">5</div></div>
+        <div class="mk hi"><div class="t">مهمة 1: عدّة العرض التقديمي<br><span class="en" style="font-size:10px">Accessory devices</span></div><div class="v num">5</div></div>
+        <div class="mk hi"><div class="t">مهمة 2: ورقة المواصفات<br><span class="en" style="font-size:10px">Units of measurement</span></div><div class="v num">5</div></div>
+        <div class="mk hi" style="grid-column:1 / -1"><div class="t">مهمة 3: مكتب الدعم الفني<br><span class="en" style="font-size:10px">Problems and solutions</span></div><div class="v num">5</div></div>
+      </div>
+
+      <div class="field">
+        <label for="s-name">اسم الطالب <span class="en" style="font-weight:700;color:#64748b">(Student Name)</span> *</label>
+        <input type="text" id="s-name" placeholder="اكتب اسمك بالكامل" autocomplete="name" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="s-num">رقم الطالب <span class="en" style="font-weight:700;color:#64748b">(Student Number)</span> *</label>
+        <input type="text" id="s-num" inputmode="numeric" placeholder="مثال: 12345" autocomplete="off" spellcheck="false">
+      </div>
+
+      <button type="button" class="start" id="btn-start">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l14 8-14 8z"/></svg>
+        ابدأ الاختبار <span class="en" style="font-size:12px;opacity:.9">Start</span>
+      </button>
+      <div class="hint">الاسم ورقم الطالب مطلوبين قبل بدء الأسئلة.</div>
+    </div>
+  </section>
+
+  <div id="exam-body" hidden>
+    <div id="parts"></div>
+
+    <div class="submit">
+      <button type="button" id="btn-submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-8-8-4z"/></svg>
+        سلّم الاختبار
+      </button>
+      <span class="n">بعد التسليم تظهر درجتك، وبعدها مراجعة أخطائك مع التصحيح.</span>
+    </div>
+  </div>
+</main>
+
+<section class="wrap" id="result">
+  <div class="card">
+    <div class="res-top">
+      <div class="aw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></div>
+      <h2>تم تسليم الاختبار</h2>
+      <p>درجتك محسوبة، والنتيجة بتتبعت للمدرس</p>
+    </div>
+    <div class="card-b">
+      <div class="res-name" id="res-name">—</div>
+      <div class="res-sub num" id="res-num">رقم الطالب: —</div>
+
+      <div class="score">
+        <div class="l">TOTAL SCORE</div>
+        <div class="big num"><span id="res-score">0</span> <small>/ <span id="res-max">25</span></small></div>
+        <div class="pc">النسبة <span class="num" id="res-pct">0%</span></div>
+        <div class="parts">
+          <div><span>صح وخطأ</span><b class="num" id="res-tf">0 / 5</b></div>
+          <div><span>اختيار من متعدد</span><b class="num" id="res-mcq">0 / 5</b></div>
+          <div><span>ملحقات الكمبيوتر</span><b class="num" id="res-s1">0 / 5</b></div>
+          <div><span>وحدات القياس</span><b class="num" id="res-s2">0 / 5</b></div>
+          <div style="grid-column:1 / -1"><span>الأعطال والحلول</span><b class="num" id="res-s3">0 / 5</b></div>
+        </div>
+      </div>
+
+      <div class="gfs" id="gfs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span id="gfs-tx">جارٍ إرسال الدرجة…</span>
+      </div>
+    </div>
+
+    <div class="rev" id="review">
+      <h3>مراجعة أخطائك <span class="en" style="font-size:12px;color:#64748b">Your mistakes, corrected</span></h3>
+      <p class="lead" id="rev-lead"></p>
+      <div id="rev-items"></div>
+    </div>
+  </div>
+</section>
+
+<footer>أ/ أحمد مشحوت &nbsp;•&nbsp; <b>خامسة ابتدائي</b> &nbsp;•&nbsp; Accessories Devices of the Computer</footer>
+
+<iframe name="gf_target" id="gf_target" title="form target" style="position:fixed;left:0;top:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none"></iframe>
+<form id="gf_form" method="POST" target="gf_target" style="display:none">
+  <input type="hidden" name="NAME_ENTRY" id="gf-name">
+  <input type="hidden" name="NUM_ENTRY" id="gf-num">
+  <input type="hidden" name="SCORE_ENTRY" id="gf-score">
+  <input type="hidden" name="pageHistory" value="0">
+</form>
+<script>
+/* ====== إعدادات الفورم (تُضبط بعد إنشاء الفورم) ====== */
+const FORM = {
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSfbeZkHwM2EtzwHJoGvNovRwPeXQKhzo-lOytRV5e7DbiTVlg/formResponse",
+  name: "entry.1394235284",
+  num:  "entry.1397708147",
+  score:"entry.1601112407"
+};
+const MAX = 25;
+
+/* ====== صح / خطأ ====== */
+const TF = [
+  { id:'tf1', a:true,
+    en:'Flash memory is very fast because it does not have any moving parts.',
+    ar:'ذاكرة الفلاش سريعة جدًا لأنها لا تحتوي على أجزاء متحركة.',
+    why:'ذاكرة الفلاش (زي الـ USB أو الـ SSD) مفيهاش أجزاء بتتحرك، عشان كده سريعة جدًا.' },
+  { id:'tf2', a:false,
+    en:'A byte is the smallest unit of data.',
+    ar:'البايت هو أصغر وحدة للبيانات.',
+    why:'أصغر وحدة بيانات هي البت (Bit) وقيمتها 0 أو 1. والبايت = 8 بت.' },
+  { id:'tf3', a:true,
+    en:'A router connects multiple devices to the Internet through Ethernet or Wi-Fi.',
+    ar:'الراوتر يربط عدة أجهزة بالإنترنت عن طريق الإيثرنت أو الواي فاي.',
+    why:'الراوتر جهاز بيوصّل أجهزة كتير بالإنترنت بسلك إيثرنت أو بالواي فاي.' },
+  { id:'tf4', a:false,
+    en:'Wi-Fi is more stable and faster than an Ethernet connection.',
+    ar:'الواي فاي أكثر ثباتًا وأسرع من اتصال الإيثرنت.',
+    why:'العكس: الإيثرنت أثبت وأسرع من الواي فاي.' },
+  { id:'tf5', a:true,
+    en:'GigaHertz (GHz) is the unit used to measure processor speed.',
+    ar:'الجيجاهرتز (GHz) هو وحدة قياس سرعة المعالج.',
+    why:'الجيجاهرتز بيقيس سرعة المعالج (CPU) في تنفيذ العمليات كل ثانية.' }
+];
+
+/* ====== اختيار من متعدد ====== */
+const MCQ = [
+  { id:'mc1', a:2,
+    en:'Which cable transmits audio and video from and to devices?',
+    ar:'أي كابل ينقل الصوت والصورة من الأجهزة وإليها؟',
+    opts:[
+      { en:'Ethernet cable', ar:'كابل إيثرنت' },
+      { en:'USB flash memory', ar:'ذاكرة فلاش USB' },
+      { en:'HDMI cable', ar:'كابل HDMI' },
+      { en:'Router', ar:'الراوتر' }
+    ],
+    why:'كابل HDMI بينقل الصوت والفيديو من الأجهزة وإليها، زي توصيل اللاب توب بالشاشة.' },
+  { id:'mc2', a:1,
+    en:'How many bits are there in one byte?',
+    ar:'كم بت يوجد في البايت الواحد؟',
+    opts:[
+      { en:'4 bits', ar:'4 بت' },
+      { en:'8 bits', ar:'8 بت' },
+      { en:'16 bits', ar:'16 بت' },
+      { en:'1024 bits', ar:'1024 بت' }
+    ],
+    why:'1 بايت = 8 بت = حرف واحد.' },
+  { id:'mc3', a:3,
+    en:'Which unit measures the speed of a network or an Internet connection?',
+    ar:'أي وحدة تقيس سرعة الشبكة أو الاتصال بالإنترنت؟',
+    opts:[
+      { en:'GHz', ar:'جيجاهرتز' },
+      { en:'GB', ar:'جيجابايت' },
+      { en:'KB', ar:'كيلوبايت' },
+      { en:'Mbps', ar:'ميجابت في الثانية' }
+    ],
+    why:'الـ Mbps (Megabits per second) بيقيس سرعة الشبكة أو الإنترنت.' },
+  { id:'mc4', a:0,
+    en:'Which relation between units is correct?',
+    ar:'أي علاقة بين الوحدات صحيحة؟',
+    opts:[
+      { en:'1 KB = 1024 B', ar:'1 كيلوبايت = 1024 بايت' },
+      { en:'1 MB = 1024 GB', ar:'1 ميجابايت = 1024 جيجابايت' },
+      { en:'1 GB = 1024 KB', ar:'1 جيجابايت = 1024 كيلوبايت' },
+      { en:'1 TB = 1024 MB', ar:'1 تيرابايت = 1024 ميجابايت' }
+    ],
+    why:'الصح: 1 KB = 1024 B، و1 MB = 1024 KB، و1 GB = 1024 MB، و1 TB = 1024 GB.' },
+  { id:'mc5', a:1,
+    en:'What does ISP stand for?',
+    ar:'ماذا تعني كلمة ISP؟',
+    opts:[
+      { en:'Internal Storage Port', ar:'منفذ تخزين داخلي' },
+      { en:'Internet Service Provider', ar:'مزوّد خدمة الإنترنت' },
+      { en:'Internet Speed Protocol', ar:'بروتوكول سرعة الإنترنت' },
+      { en:'Integrated System Program', ar:'برنامج نظام متكامل' }
+    ],
+    why:'ISP = Internet Service Provider، يعني الشركة اللي بتوصّل لك خدمة الإنترنت.' }
+];
+
+/* ====== المهام العملية ====== */
+const FIRST_TRY = true; /* true: البطاقة بتاخد درجة لو اتحطت صح من أول محاولة. غيّرها لـ false لو عايز المحاولات الحرة */
+const SIMS = [
+  { id:'s1', marks:5, n:1, ico:'🎒', wide:true,
+    title:'جهّز عدّة العرض التقديمي',
+    en:'Prepare the presentation kit: accessory devices',
+    storyAr:'الفصل عنده عرض تقديمي بكرة. ساعد المدرس يختار الملحق المناسب لكل مهمة.',
+    storyEn:'The class has a presentation tomorrow. Help the teacher choose the right accessory for each job.',
+    note:'اضغط على المهمة، وبعدها اضغط على الملحق المناسب لها.',
+    bins:[
+      {id:'flash', ico:'💾', t:'ذاكرة الفلاش', en:'Flash memory'},
+      {id:'ehd', ico:'💽', t:'محرك الأقراص الصلب الخارجي', en:'External hard drive'},
+      {id:'eth', ico:'🔌', t:'كابل إيثرنت', en:'Ethernet cable'},
+      {id:'router', ico:'📡', t:'الراوتر', en:'Router'},
+      {id:'hdmi', ico:'📺', t:'كابل HDMI', en:'HDMI cable'}
+    ],
+    items:[
+      { id:'s1i1', ico:'👧', t:'منى هتشيل ملف العرض في جهاز صغير سريع جدًا لأنه مفيهوش أجزاء متحركة، زي الـ USB.', en:'Mona will carry her presentation in a small, very fast device with no moving parts, like a USB.', bin:'flash', why:'ذاكرة الفلاش (زي الـ USB أو الـ SSD) سريعة جدًا لأنها مفيهاش أجزاء متحركة.' },
+      { id:'s1i2', ico:'👨‍🏫', t:'المدرس عايز ياخد نسخة احتياطية من فيديوهات الفصل القديمة على جهاز أسرع من الـ HDD العادي ويتوصل بالكمبيوتر مباشرة.', en:'The teacher wants to back up the old class videos on a device like an HDD but much faster, connected directly to the computer.', bin:'ehd', why:'محرك الأقراص الخارجي زي الـ HDD لكن أسرع بكتير، ويتوصل بأجزاء الكمبيوتر مباشرة.' },
+      { id:'s1i3', ico:'💻', t:'كمبيوتر عمر محتاج سلك يوصله بالراوتر عشان اتصال أثبت وأسرع من الواي فاي.', en:'Omar\'s computer needs a cable to connect it to the router for a more stable and faster connection than Wi-Fi.', bin:'eth', why:'كابل الإيثرنت بيوصّل الكمبيوتر بالراوتر عن طريق منفذ الإيثرنت، وأثبت وأسرع من الواي فاي.' },
+      { id:'s1i4', ico:'🏫', t:'الفصل محتاج جهاز واحد يوصّل أجهزة كتير بالإنترنت بالإيثرنت أو الواي فاي.', en:'The class needs one device to connect several devices to the Internet through Ethernet or Wi-Fi.', bin:'router', why:'الراوتر جهاز بيوصّل عدة أجهزة بالإنترنت بالإيثرنت أو الواي فاي.' },
+      { id:'s1i5', ico:'📽️', t:'اللاب توب لازم يبعت الصوت والصورة إلى البروجيكتور.', en:'The laptop must send audio and video to the projector.', bin:'hdmi', why:'كابل HDMI بينقل الصوت والفيديو من الأجهزة وإليها.' }
+    ] },
+  { id:'s2', marks:5, n:2, ico:'🛒',
+    title:'متجر الكمبيوتر: اقرا ورقة المواصفات',
+    en:'Computer shop: read the spec sheet',
+    storyAr:'كريم بيشتري لاب توب جديد، وورقة المواصفات ناقصة الوحدات. اختار الوحدة الصحيحة لكل مكان فاضي.',
+    storyEn:'Karim is buying a new laptop. The spec sheet is missing its units. Choose the correct unit for each blank.',
+    note:'اضغط على سطر المواصفات، وبعدها اضغط على الوحدة المناسبة.',
+    bins:[
+      {id:'bit', ico:'⚪', t:'بت', en:'Bit'},
+      {id:'byte', ico:'🔤', t:'بايت', en:'Byte'},
+      {id:'gb', ico:'🗃️', t:'جيجابايت', en:'GB (Gigabyte)'},
+      {id:'mbps', ico:'🌐', t:'ميجابت في الثانية', en:'Mbps'},
+      {id:'ghz', ico:'⚡', t:'جيجاهرتز', en:'GHz (GigaHertz)'}
+    ],
+    items:[
+      { id:'s2i1', ico:'🧠', t:'سرعة المعالج: 3.2 ___', en:'Processor speed: 3.2 ___', bin:'ghz', why:'الجيجاهرتز (GHz) هو وحدة قياس سرعة المعالج.' },
+      { id:'s2i2', ico:'📶', t:'سرعة الإنترنت: 100 ___', en:'Internet speed: 100 ___', bin:'mbps', why:'الـ Mbps بيقيس سرعة الشبكة أو الاتصال بالإنترنت.' },
+      { id:'s2i3', ico:'💾', t:'مساحة التخزين: 512 ___', en:'Storage: 512 ___', bin:'gb', why:'مساحات التخزين بتتقاس بالجيجابايت (GB). 1 GB = 1024 MB.' },
+      { id:'s2i4', ico:'🐱', t:'كلمة "Cat" بتحتاج 3 ___', en:'The word "Cat" needs 3 ___', bin:'byte', why:'كل حرف = 1 بايت، فـ"Cat" (3 حروف) = 3 بايت.' },
+      { id:'s2i5', ico:'0️⃣', t:'أصغر وحدة بيانات، قيمتها 0 أو 1: ___', en:'The smallest unit of data, either 0 or 1: ___', bin:'bit', why:'البت (Bit) هو أصغر وحدة بيانات: 0 أو 1.' }
+    ] },
+  { id:'s3', marks:5, n:3, ico:'🧰', wide:true,
+    title:'مكتب الدعم الفني: مشاكل وحلول',
+    en:'IT help desk: problems and solutions',
+    storyAr:'إنت في فريق الدعم الفني بالمدرسة. كل تذكرة فيها مشكلة، اختار الحل المناسب لها.',
+    storyEn:'You are on the school IT help desk team. Each ticket describes a problem. Choose the right solution.',
+    note:'اضغط على التذكرة، وبعدها اضغط على الحل المناسب.',
+    bins:[
+      {id:'hdmi', ico:'📺', t:'اتأكد إن كابل HDMI متوصل كويس من الطرفين، أو جرّب كابل تاني', en:'Make sure the HDMI cable is firmly connected, or try a different cable'},
+      {id:'drive', ico:'💽', t:'انقل الملفات القديمة إلى محرك أقراص خارجي', en:'Move old files to an external drive'},
+      {id:'eth', ico:'🔌', t:'جرّب اتصال الإيثرنت بدل الواي فاي', en:'Try an Ethernet connection instead of Wi-Fi'},
+      {id:'isp', ico:'📞', t:'اتصل بمزوّد خدمة الإنترنت (ISP)', en:'Contact the ISP (Internet Service Provider)'},
+      {id:'router', ico:'📡', t:'استخدم راوتر يوصّل الأجهزة بالإنترنت', en:'Use a router to connect the devices to the Internet'}
+    ],
+    items:[
+      { id:'s3i1', ico:'🖥️', t:'الكمبيوتر متوصل بالشاشة لكن مفيش حاجة بتظهر وقت العرض.', en:'The computer is connected to the screen, but nothing is displayed during the presentation.', bin:'hdmi', why:'السبب غالبًا كابل HDMI مش متوصل كويس أو تالف، فنتأكد من التوصيل أو نجرب كابل تاني.' },
+      { id:'s3i2', ico:'🗂️', t:'مريم مش قادرة تحفظ ملفات جديدة لأن المساحة خلصت.', en:'Mariam cannot store new files because there is not enough space.', bin:'drive', why:'السبب إن المساحة مش كافية، والحل ننقل الملفات القديمة إلى محرك أقراص خارجي.' },
+      { id:'s3i3', ico:'🎥', t:'مكالمة الفيديو بتقطّع لأن الواي فاي بطيء وضعيف.', en:'The video conference keeps freezing because the Wi-Fi is slow and weak.', bin:'eth', why:'الإيثرنت أثبت وأسرع من الواي فاي، فنجربه بدل الاتصال اللاسلكي.' },
+      { id:'s3i4', ico:'🏠', t:'الإنترنت في البيت بطّل خالص حتى مع الراوتر، والاتصال منقطع.', en:'The home Internet is not working at all, even with the router on: the connection is interrupted.', bin:'isp', why:'لو الاتصال منقطع في البيت، نتصل بمزوّد خدمة الإنترنت (ISP).' },
+      { id:'s3i5', ico:'🏫', t:'الفصل عايز يوصّل ١٠ لاب توب بالإنترنت مرة واحدة.', en:'The class wants to connect 10 laptops to the Internet at once.', bin:'router', why:'الراوتر بيوصّل عدة أجهزة بالإنترنت بالإيثرنت أو الواي فاي.' }
+    ] }
+];
+</script>
+<script>
+/* ================= الحالة ================= */
+const state = { started:false, submitted:false, name:'', num:'', tf:{}, mcq:{}, sims:{} };
+SIMS.forEach(s => { state.sims[s.id] = { placed:{}, sel:null, wrong:0, wrongItems:{}, fb:null }; });
+const simPts = s => s.items.filter(i => state.sims[s.id].placed[i.id] && (!FIRST_TRY || !state.sims[s.id].wrongItems[i.id])).length;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ================= الأصوات ================= */
+let AC = null;
+document.addEventListener('pointerdown', function(){ try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }, { once:true });
+function tone(f, s, d, type, v){
+  if(!AC) return;
+  try{
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type||'sine'; o.frequency.value = f;
+    o.connect(g); g.connect(AC.destination);
+    const t0 = AC.currentTime + s;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(v||0.05, t0+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0+d);
+    o.start(t0); o.stop(t0+d+0.03);
+  }catch(e){}
+}
+function sfx(k){
+  if(k==='ok'){ tone(523,0,0.12); tone(659,0.09,0.12); tone(784,0.18,0.22); }
+  else if(k==='bad'){ tone(196,0,0.16,'sawtooth',0.04); }
+  else { tone(620,0,0.07,'triangle',0.045); }
+}
+
+/* ================= الرسم ================= */
+function tfHtml(q, i){
+  const v = state.tf[q.id];
+  return '<div class="q" id="w-'+q.id+'">'+
+    '<div class="q-h"><span class="qn num">'+(i+1)+'</span><div class="q-t">'+
+      '<p class="q-en en">'+esc(q.en)+'</p>'+
+      '<p class="q-ar">'+esc(q.ar)+'</p>'+
+      '<div class="tf">'+
+        '<button type="button" class="t'+(v===true?' on':'')+'" data-tf="'+q.id+'" data-val="1">✔ <span>True</span><span class="ar">صح</span></button>'+
+        '<button type="button" class="f'+(v===false?' on':'')+'" data-tf="'+q.id+'" data-val="0">✘ <span>False</span><span class="ar">خطأ</span></button>'+
+      '</div>'+
+    '</div></div></div>';
+}
+function mcqHtml(q, i){
+  const v = state.mcq[q.id];
+  const letters = ['a','b','c','d'];
+  return '<div class="q" id="w-'+q.id+'">'+
+    '<div class="q-h"><span class="qn num">'+(i+1)+'</span><div class="q-t">'+
+      '<p class="q-en en">'+esc(q.en)+'</p>'+
+      '<p class="q-ar">'+esc(q.ar)+'</p>'+
+      '<div class="opts">'+ q.opts.map(function(o,j){
+        return '<button type="button" class="opt'+(v===j?' on':'')+'" data-mcq="'+q.id+'" data-opt="'+j+'">'+
+          '<span class="k">'+letters[j]+'</span><span><span class="oe">'+esc(o.en)+'</span><span class="oa">'+esc(o.ar)+'</span></span>'+
+        '</button>';
+      }).join('') +
+      '</div>'+
+    '</div></div></div>';
+}
+function simHtml(sim){
+  const st = state.sims[sim.id];
+  const placedCount = sim.items.filter(function(i){ return st.placed[i.id]; }).length;
+  const pool = sim.items.filter(function(i){ return !st.placed[i.id]; });
+  const chip = function(i){
+    return '<button type="button" class="chip'+(st.sel===i.id?' sel':'')+'" data-sim="'+sim.id+'" data-item="'+i.id+'">'+
+      '<span class="ci">'+i.ico+'</span><span class="ct">'+esc(i.t)+'<span class="en">'+esc(i.en)+'</span></span></button>';
+  };
+  const binHtml = function(b){
+    const got = sim.items.filter(function(i){ return st.placed[i.id] && i.bin===b.id; });
+    return '<div class="bin'+(st.sel?' hot':'')+'" data-sim="'+sim.id+'" data-bin="'+b.id+'">'+
+      '<div class="bt"><span class="bi">'+b.ico+'</span><span>'+esc(b.t)+'<span class="en">'+esc(b.en)+'</span></span></div>'+
+      '<div class="got">'+got.map(function(i){ return '<span>'+i.ico+' '+esc(i.t)+'</span>'; }).join('')+'</div></div>';
+  };
+  const bins = sim.flow ? sim.bins.map(binHtml).join('<div class="flow-arrow" aria-hidden="true">↓</div>') : sim.bins.map(binHtml).join('');
+  return '<div class="sim" id="sim-'+sim.id+'">'+
+    '<div class="sim-h"><span class="qn task num">T'+sim.n+'</span>'+
+      '<div class="sim-t"><div class="s-en en">'+esc(sim.en)+'</div><div class="s-ar">'+esc(sim.title)+'</div></div>'+
+      '<div class="b num'+(placedCount===sim.marks?' full':'')+'">'+placedCount+' / '+sim.marks+'</div></div>'+
+    '<div class="story"><span class="av">'+sim.ico+'</span><div><p class="sa">'+esc(sim.storyAr)+'</p><p class="se en">'+esc(sim.storyEn)+'</p></div></div>'+
+    '<p class="sim-note">'+esc(sim.note)+(FIRST_TRY?' • كل بطاقة بتاخد درجة لو حطيتها صح من أول محاولة.':'')+'</p>'+
+    '<div class="pool'+(sim.wide?' wide':'')+'">'+(pool.length? pool.map(chip).join('') : '<span class="sim-note" style="margin:0">خلصت كل البطاقات ✓</span>')+'</div>'+
+    '<div class="bins'+(sim.flow?' flow':'')+'">'+bins+'</div>'+
+    (st.fb ? '<p class="sim-fb '+(st.fb.ok?'ok':'no')+'" role="status">'+esc(st.fb.t)+'</p>' : '')+
+  '</div>';
+}
+function sectionHtml(title, en, body, extra){
+  return '<section class="card"><div class="card-h"><h2>'+title+' <span class="en">'+en+'</span></h2>'+
+    (extra? '<p>'+extra+'</p>':'') +'</div><div class="card-b">'+body+'</div></section>';
+}
+function renderExam(){
+  $('parts').innerHTML =
+    sectionHtml('صح أم خطأ','True / False', TF.map(tfHtml).join(''), 'ضع علامة أمام العبارة الصحيحة وعلامة أمام العبارة الخاطئة • 5 Marks') +
+    sectionHtml('اختر الإجابة الصحيحة','Multiple Choice', MCQ.map(mcqHtml).join(''), 'اختر إجابة واحدة لكل سؤال • 5 Marks') +
+    sectionHtml('المهام العملية','Practical Tasks', SIMS.map(simHtml).join(''), 'كل مهمة 5 درجات: اقرا السيناريو، اضغط على البطاقة ثم على المكان الصحيح • 15 Marks');
+  updateProgress();
+}
+
+/* ================= التقدم ================= */
+function units(){
+  let done = 0, total = 0;
+  TF.forEach(function(q){ total++; if(state.tf[q.id]!==undefined) done++; });
+  MCQ.forEach(function(q){ total++; if(state.mcq[q.id]!==undefined) done++; });
+  SIMS.forEach(function(s){ const st = state.sims[s.id];
+    s.items.forEach(function(i){ total++; if(st.placed[i.id]) done++; }); });
+  return { done: done, total: total };
+}
+function updateProgress(){
+  const u = units();
+  $('prog-done').textContent = u.done;
+  $('prog-total').textContent = u.total;
+  $('prog-bar').style.width = Math.round(u.done/u.total*100)+'%';
+}
+
+/* ================= الأحداث ================= */
+document.addEventListener('click', function(e){
+  const t = e.target;
+  const tf = t.closest && t.closest('[data-tf]');
+  if(tf){ const id = tf.getAttribute('data-tf');
+    state.tf[id] = tf.getAttribute('data-val') === '1';
+    sfx('click'); refreshQ(id); updateProgress(); return; }
+
+  const mc = t.closest && t.closest('[data-mcq]');
+  if(mc){ const id = mc.getAttribute('data-mcq');
+    state.mcq[id] = Number(mc.getAttribute('data-opt'));
+    sfx('click'); refreshQ(id); updateProgress(); return; }
+
+  const chip = t.closest && t.closest('.chip');
+  if(chip){ const sid = chip.getAttribute('data-sim');
+    state.sims[sid].sel = chip.getAttribute('data-item'); sfx('click'); redrawSim(sid); return; }
+
+  const bin = t.closest && t.closest('.bin');
+  if(bin){
+    const sid = bin.getAttribute('data-sim'), bid = bin.getAttribute('data-bin');
+    const st = state.sims[sid];
+    if(!st.sel) return;
+    const sim = SIMS.filter(function(s){return s.id===sid;})[0];
+    const item = sim.items.filter(function(i){return i.id===st.sel;})[0];
+    if(item.bin === bid){
+      st.placed[item.id] = true; st.sel = null; st.fb = { ok:true, t:'✔ صح! ' + item.why }; sfx('ok'); redrawSim(sid); updateProgress();
+    } else {
+      st.wrong++; st.wrongItems[item.id] = true; st.sel = null;
+      st.fb = { ok:false, t:'مش هنا 🤔 فكّر تاني وجرّب مكان تاني.' + (FIRST_TRY ? ' (البطاقة دي مش هتاخد درجة)' : '') };
+      sfx('bad'); redrawSim(sid);
+    }
+    return;
+  }
+
+  if(t.closest('#btn-start')){ startExam(); return; }
+  if(t.closest('#btn-submit')){ submitExam(); return; }
+  if(t.closest('#cf-go')){ hideConfirm(); finishExam(); return; }
+  if(t.closest('#cf-back')){ hideConfirm(); return; }
+});
+
+function refreshQ(id){
+  const q = TF.filter(function(x){return x.id===id;})[0];
+  if(q){ const el = $('w-'+id); if(el) el.outerHTML = tfHtml(q, TF.indexOf(q)); return; }
+  const m = MCQ.filter(function(x){return x.id===id;})[0];
+  if(m){ const el = $('w-'+id); if(el) el.outerHTML = mcqHtml(m, MCQ.indexOf(m)); }
+}
+function redrawSim(id){
+  const sim = SIMS.filter(function(s){return s.id===id;})[0];
+  const el = $('sim-'+id);
+  if(el) el.outerHTML = simHtml(sim);
+}
+
+/* ================= البداية ================= */
+function startExam(){
+  const nameEl = $('s-name'), numEl = $('s-num');
+  const name = nameEl.value.trim(), num = numEl.value.trim();
+  nameEl.classList.remove('bad'); numEl.classList.remove('bad');
+  if(name.length < 3){ nameEl.classList.add('bad'); sfx('bad'); nameEl.focus(); return; }
+  if(num.length < 2){ numEl.classList.add('bad'); sfx('bad'); numEl.focus(); return; }
+  state.name = name; state.num = num; state.started = true;
+  $('gate').hidden = true;
+  $('exam-body').hidden = false;
+  sfx('ok');
+  const first = document.querySelector('#parts .card');
+  if(first && first.scrollIntoView) first.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ================= التسليم ================= */
+function missingTheory(){
+  return TF.filter(function(q){return state.tf[q.id]===undefined;})
+    .concat(MCQ.filter(function(q){return state.mcq[q.id]===undefined;}));
+}
+function missingSims(){
+  return SIMS.filter(function(s){ return s.items.some(function(i){ return !state.sims[s.id].placed[i.id]; }); });
+}
+function submitExam(){
+  if(!state.started){ startExam(); return; }
+  const miss = missingTheory();
+  if(miss.length){
+    sfx('bad');
+    const el = $('w-'+miss[0].id);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+    alertBox('فيه سؤال لسه ما اتجاوبش', 'جاوب على كل أسئلة صح/خطأ والاختيار من متعدد قبل التسليم.');
+    return;
+  }
+  const ms = missingSims();
+  if(ms.length){ showConfirm(ms); return; }
+  finishExam();
+}
+function alertBox(title, msg){
+  hideConfirm();
+  const d = document.createElement('div');
+  d.className = 'cf'; d.id = 'cf';
+  d.innerHTML = '<div class="cf-box"><h3>'+esc(title)+'</h3><p class="cf-note">'+esc(msg)+'</p>'+
+    '<div class="cf-act"><button type="button" id="cf-back">رجوع</button></div></div>';
+  document.body.appendChild(d);
+}
+function showConfirm(sims){
+  hideConfirm();
+  const d = document.createElement('div');
+  d.className = 'cf'; d.id = 'cf';
+  d.innerHTML = '<div class="cf-box"><h3>قبل ما تسلّم</h3>'+
+    '<p class="cf-lead">الأسئلة النظرية كاملة ✓، بس فيه مهام عملية لسه ما اكتملتش:</p>'+
+    '<ul>'+sims.map(function(s){
+      const st = state.sims[s.id];
+      const done = s.items.filter(function(i){return st.placed[i.id];}).length, pts = simPts(s);
+      return '<li><b>'+esc(s.title)+':</b> خلّصت '+done+' من '+s.marks+' بطاقات، وهتاخد '+pts+' من '+s.marks+' درجات.</li>';
+    }).join('')+'</ul>'+
+    '<p class="cf-note">لو سلّمت دلوقتي، الدرجة بتتحسب من اللي عملته.</p>'+
+    '<div class="cf-act"><button type="button" id="cf-go">سلّم على أي حال</button><button type="button" id="cf-back">رجوع أكمل</button></div></div>';
+  document.body.appendChild(d);
+}
+function hideConfirm(){ const el = $('cf'); if(el) el.parentNode.removeChild(el); }
+
+/* ================= النتيجة ================= */
+function scoreAll(){
+  const tf = TF.filter(function(q){ return state.tf[q.id] === q.a; }).length;
+  const mcq = MCQ.filter(function(q){ return state.mcq[q.id] === q.a; }).length;
+  const per = {};
+  SIMS.forEach(function(s){ per[s.id] = simPts(s); });
+  const simTotal = per.s1 + per.s2 + per.s3;
+  return { tf: tf, mcq: mcq, per: per, simTotal: simTotal, total: tf + mcq + simTotal };
+}
+function finishExam(){
+  state.submitted = true;
+  const sc = scoreAll();
+  const pct = Math.round(sc.total / MAX * 100);
+  $('res-name').textContent = state.name;
+  $('res-num').textContent = 'رقم الطالب: ' + state.num;
+  $('res-score').textContent = sc.total;
+  $('res-max').textContent = MAX;
+  $('res-pct').textContent = pct + '%';
+  $('res-tf').textContent = sc.tf + ' / 5';
+  $('res-mcq').textContent = sc.mcq + ' / 5';
+  $('res-s1').textContent = sc.per.s1 + ' / 5';
+  $('res-s2').textContent = sc.per.s2 + ' / 5';
+  $('res-s3').textContent = sc.per.s3 + ' / 5';
+  renderReview();
+  $('exam').hidden = true;
+  $('result').classList.add('on');
+  window.scrollTo({top:0, behavior:'smooth'});
+  sfx('ok');
+  const scoreText = sc.total + ' / ' + MAX + ' (' + pct + '%) - TF: ' + sc.tf + '/5 | MCQ: ' + sc.mcq +
+    '/5 | Accessories: ' + sc.per.s1 + '/5 | Units: ' + sc.per.s2 + '/5 | Troubleshooting: ' + sc.per.s3 + '/5';
+  sendScore(scoreText);
+}
+
+/* ================= مراجعة الأخطاء ================= */
+function renderReview(){
+  const out = [];
+  TF.forEach(function(q,i){
+    if(state.tf[q.id] === q.a) return;
+    const mine = state.tf[q.id] === undefined ? 'لم تجب' : (state.tf[q.id] ? 'صح / True' : 'خطأ / False');
+    out.push('<div class="wrong"><span class="tag">صح وخطأ • س'+(i+1)+'</span>'+
+      '<p class="qq en">'+esc(q.en)+'</p><p class="qa">'+esc(q.ar)+'</p>'+
+      '<div class="line"><span class="lb">إجابتك:</span><span class="mine">'+mine+'</span></div>'+
+      '<div class="line"><span class="lb">الصحيح:</span><span class="ok">'+(q.a?'صح / True':'خطأ / False')+'</span></div>'+
+      '<div class="why">'+esc(q.why)+'</div></div>');
+  });
+  MCQ.forEach(function(q,i){
+    if(state.mcq[q.id] === q.a) return;
+    const mine = state.mcq[q.id] === undefined ? 'لم تجب' : esc(q.opts[state.mcq[q.id]].en) + ' — ' + esc(q.opts[state.mcq[q.id]].ar);
+    out.push('<div class="wrong"><span class="tag">اختيار من متعدد • س'+(i+1)+'</span>'+
+      '<p class="qq en">'+esc(q.en)+'</p><p class="qa">'+esc(q.ar)+'</p>'+
+      '<div class="line"><span class="lb">إجابتك:</span><span class="mine">'+mine+'</span></div>'+
+      '<div class="line"><span class="lb">الصحيح:</span><span class="ok">'+esc(q.opts[q.a].en)+' — '+esc(q.opts[q.a].ar)+'</span></div>'+
+      '<div class="why">'+esc(q.why)+'</div></div>');
+  });
+  SIMS.forEach(function(sim){
+    sim.items.forEach(function(it){
+      const stt = state.sims[sim.id];
+      if(stt.placed[it.id] && !(FIRST_TRY && stt.wrongItems[it.id])) return;
+      const bin = sim.bins.filter(function(b){return b.id===it.bin;})[0];
+      out.push('<div class="wrong"><span class="tag">'+esc(sim.title)+(stt.placed[it.id]?' • صح بعد محاولة غلط':'')+'</span>'+
+        '<p class="qq en">'+esc(it.en)+'</p><p class="qa">'+esc(it.t)+'</p>'+
+        '<div class="line"><span class="lb">المكان الصحيح:</span><span class="ok">'+esc(bin.t)+' — '+esc(bin.en)+'</span></div>'+
+        '<div class="why">'+esc(it.why)+'</div></div>');
+    });
+  });
+  $('rev-lead').textContent = out.length
+    ? ('عندك ' + out.length + ' إجابة محتاجة مراجعة من ' + MAX + '. كل واحدة تحت فيها الإجابة الصحيحة والسبب.')
+    : '';
+  $('rev-items').innerHTML = out.length ? out.join('') :
+    '<div class="perfect">ما شاء الله — كل الإجابات صحيحة ✓<br><span class="en" style="font-size:12px">No mistakes to review.</span></div>';
+}
+
+/* ================= الإرسال للفورم ================= */
+let gfAttempt = 0, gfLastScore = '';
+function setGF(kind, html){
+  const b = $('gfs');
+  b.className = 'gfs' + (kind==='ok' ? ' ok' : kind==='bad' ? ' bad' : '');
+  const ic = b.querySelector('svg');
+  if(ic) ic.style.display = (kind==='wait') ? '' : 'none';
+  $('gfs-tx').innerHTML = html;
+}
+function sendScore(scoreText){
+  if(!FORM.action){ setGF('bad', 'لم يتم ربط نموذج Google بعد.'); return; }
+  gfLastScore = scoreText;
+  const attempt = ++gfAttempt;
+  $('gf-name').value = state.name;
+  $('gf-num').value = state.num;
+  $('gf-score').value = scoreText;
+  setGF('wait', 'جارٍ إرسال الدرجة…');
+  const frame = $('gf_target');
+  frame.addEventListener('load', function(){
+    if(attempt !== gfAttempt) return;
+    setGF('ok', 'تم التسجيل ✓<span class="sub">درجتك وصلت للمدرس. لو حبيت تتأكد، خد صورة من الشاشة دي.</span>');
+  }, { once:true });
+  try { $('gf_form').action = FORM.action; $('gf_form').submit(); } catch(e){}
+  setTimeout(function(){
+    if(attempt !== gfAttempt) return;
+    setGF('bad', 'الإرسال ما وصلش — إعادة الإرسال' +
+      '<span class="sub">اضغط الزر تحت، ولو لسه ما وصلش خد صورة من الشاشة دي وابتعتها للمدرس.' +
+      '</span><button type="button" id="gf-retry">إعادة الإرسال</button>');
+  }, 14000);
+}
+document.addEventListener('click', function(e){
+  if(e.target.closest && e.target.closest('#gf-retry')){ sfx('click'); sendScore(gfLastScore); }
+});
+
+/* ================= تشغيل ================= */
+(function init(){
+  const f = $('gf_form');
+  const set = function(id, nm){ const el = $(id); if(el) el.name = nm; };
+  set('gf-name', FORM.name); set('gf-num', FORM.num); set('gf-score', FORM.score);
+  renderExam();
+})();
+</script>
+</body>
+</html>
