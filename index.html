@@ -624,6 +624,51 @@
             }
         };
 
+    /* الإرسال عن طريق iframe مخفي: بنعرف إنه وصل لما الـiframe يحمّل صفحة جوجل. */
+    function postToForm(actionUrl, params, timeoutMs) {
+      return new Promise(function (resolve) {
+        var name = "gform_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+        var iframe = document.createElement("iframe");
+        iframe.name = name;
+        iframe.setAttribute("aria-hidden", "true");
+        iframe.style.cssText = "position:absolute;width:0;height:0;border:0;visibility:hidden";
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = actionUrl;
+        form.target = name;
+        form.style.display = "none";
+        params.forEach(function (v, k) {
+          var i = document.createElement("input");
+          i.type = "hidden"; i.name = k; i.value = v;
+          form.appendChild(i);
+        });
+        var done = false;
+        function finish(ok) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          try { form.remove(); } catch (e) {}
+          setTimeout(function () { try { iframe.remove(); } catch (e) {} }, 2000);
+          resolve(ok);
+        }
+        var timer = setTimeout(function () { finish(false); }, timeoutMs || 15000);
+        var blankReady = false;
+        function start() {
+          if (done) return;
+          document.body.appendChild(form);
+          try { form.submit(); } catch (e) { finish(false); }
+        }
+        iframe.addEventListener("load", function () {
+          if (!blankReady) { blankReady = true; start(); return; }
+          finish(true);
+        });
+        iframe.src = "about:blank";
+        document.body.appendChild(iframe);
+        setTimeout(function () { if (!blankReady) { blankReady = true; start(); } }, 150);
+      });
+    }
+
+
         /* ============================================================================
          * Section 1: 5 True / False Questions (5 Marks)
          * ============================================================================ */
@@ -1234,22 +1279,22 @@
             params.append(GOOGLE_FORM_CONFIG.fields.studentClass, studentClass);
             params.append(GOOGLE_FORM_CONFIG.fields.totalScore, scoreSummary);
 
-            fetch(GOOGLE_FORM_CONFIG.actionUrl, {
-                method: "POST",
-                mode: "no-cors",
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded"
-                },
-                body: params.toString()
-            })
-            .then(() => {
-                statusBox.className = "max-w-lg mx-auto mb-6 text-xs sm:text-sm font-bold px-4 py-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center justify-center gap-2";
-                statusBox.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i> <span>Score recorded successfully in Google Form! / تم تسجيل الدرجة بنجاح</span>`;
-            })
-            .catch(() => {
-                statusBox.className = "max-w-lg mx-auto mb-6 text-xs sm:text-sm font-bold px-4 py-3 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 flex items-center justify-center gap-2";
-                statusBox.innerHTML = `<i class="fa-solid fa-camera text-amber-600 text-lg"></i> <span>Please take a screenshot of your score to send to your teacher.</span>`;
-            });
+            const sendScore = function () {
+                statusBox.className = "max-w-lg mx-auto mb-6 text-xs sm:text-sm font-bold px-4 py-3 rounded-xl bg-slate-50 text-slate-700 border border-slate-200 flex items-center justify-center gap-2";
+                statusBox.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>بيتم إرسال النتيجة للشيت… / Sending your score…</span>';
+                postToForm(GOOGLE_FORM_CONFIG.actionUrl, params).then((ok) => {
+                    if (ok) {
+                        statusBox.className = "max-w-lg mx-auto mb-6 text-xs sm:text-sm font-bold px-4 py-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center justify-center gap-2";
+                        statusBox.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i> <span>تم التسجيل ✓ / Recorded in the sheet ✓</span>';
+                    } else {
+                        statusBox.className = "max-w-lg mx-auto mb-6 text-xs sm:text-sm font-bold px-4 py-3 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 flex items-center justify-center gap-2";
+                        statusBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-600 text-lg"></i> <span>الإرسال ما وصلش — <button type="button" id="resendScoreBtn" style="text-decoration:underline;font-weight:800">إعادة الإرسال</button> / Submission did not reach the sheet</span>';
+                        const rb = document.getElementById('resendScoreBtn');
+                        if (rb) rb.addEventListener('click', sendScore);
+                    }
+                });
+            };
+            sendScore();
         }
     </script>
 </body>
