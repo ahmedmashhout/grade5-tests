@@ -632,12 +632,72 @@ function redrawSim(id){
 }
 
 /* ================= البداية ================= */
-function startExam(){
+/* ---- gate: validate the student number against the teacher's list ---- */
+    const CHECKNUM_URL = "https://script.google.com/macros/s/AKfycbwdXZMzi5pAfxbH0uSDeOEho9fcmfru8nUW-KiOkhKH24bvqlQl4VcBGFTKwWONNIHg/exec";
+    function digitsOnly(s){
+      return String(s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x0660);})
+        .replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-0x06F0);})
+        .replace(/\s+/g,'');
+    }
+    async function checkNumber(num){
+      try{
+        const res = await fetch(CHECKNUM_URL + "?action=checknum&num=" + encodeURIComponent(num), {cache:'no-store'});
+        const data = await res.json();
+        if(res.ok && data && data.ok === true && typeof data.found === 'boolean') return {ok:true, found:data.found, grade:data.grade||data.class||null};
+        if(data && data.ok === false && data.error === 'rate_limited') return {ok:false, rate:true};
+        return {ok:false};
+      }catch(e){ return {ok:false}; }
+    }
+    const MSG_NEED = 'اكتب اسمك ورقم الطالب الأول للدخول للامتحان.<span style="display:block;font-size:11px;opacity:.85">Please enter your name and student number first.</span>';
+    const MSG_NOT_FOUND = 'الرقم ده مش موجود في قايمة الأستاذ. راجع رقمك أو اسأل أ. أحمد.<span style="display:block;font-size:11px;opacity:.85">This number is not on the teacher\u2019s list. Check it, or ask Mr Ahmed.</span>';
+    const MSG_TRY = 'مش عارفين نتأكد من رقمك دلوقتي. اضغط «ابدأ الاختبار» تاني بعد لحظة.<span style="display:block;font-size:11px;opacity:.85">We could not confirm your number just now. Please try again in a moment.</span>';
+    function gateBox(){
+      let b = document.getElementById('gate-msg');
+      if(!b){
+        b = document.createElement('div');
+        b.id = 'gate-msg';
+        b.style.cssText = 'margin-top:10px;border-radius:14px;padding:10px 12px;font-size:12.5px;font-weight:800;line-height:1.7;display:none';
+        const num = document.getElementById('s-num') || document.getElementById('studentNumber');
+        const field = num ? num.closest('.field') : null;
+        if(field && field.parentNode) field.parentNode.insertBefore(b, field.nextSibling);
+        else document.querySelector('.card-b').appendChild(b);
+      }
+      return b;
+    }
+    function gateShow(html, tone){
+      const b = gateBox();
+      b.style.display = 'block';
+      b.style.background = (tone === 'bad') ? '#fff1f2' : '#fffbeb';
+      b.style.color = (tone === 'bad') ? '#9f1239' : '#92400e';
+      b.style.border = '1px solid ' + ((tone === 'bad') ? '#fecdd3' : '#fde68a');
+      b.innerHTML = html;
+    }
+    function gateHide(){ const b = document.getElementById('gate-msg'); if(b) b.style.display = 'none'; }
+
+async function startExam(){
   const nameEl = $('s-name'), numEl = $('s-num');
-  const name = nameEl.value.trim(), num = numEl.value.trim();
-  nameEl.classList.remove('bad'); numEl.classList.remove('bad');
-  if(name.length < 3){ nameEl.classList.add('bad'); sfx('bad'); nameEl.focus(); return; }
-  if(num.length < 2){ numEl.classList.add('bad'); sfx('bad'); numEl.focus(); return; }
+  const name = nameEl.value.trim().replace(/\s+/g, ' ');
+  const num = digitsOnly(numEl.value);
+  nameEl.classList.remove('bad'); numEl.classList.remove('bad'); gateHide();
+  if(name.length < 3 || !/^\d{2,8}$/.test(num)){
+    if(name.length < 3) nameEl.classList.add('bad'); else numEl.classList.add('bad');
+    gateShow(MSG_NEED, 'bad'); sfx('bad');
+    (name.length < 3 ? nameEl : numEl).focus();
+    return;
+  }
+  const btn = $('btn-start');
+  if(btn.disabled) return;
+  const btnHTML = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span>بيتحقق من رقمك…</span>';
+  let res = await checkNumber(num);
+  if(!res.ok) res = await checkNumber(num);
+  btn.disabled = false; btn.innerHTML = btnHTML;
+  if(!res.ok){ gateShow(MSG_TRY, 'warn'); return; }
+  if(!res.found){
+    numEl.classList.add('bad'); gateShow(MSG_NOT_FOUND, 'bad'); sfx('bad'); numEl.focus();
+    return;
+  }
   state.name = name; state.num = num; state.started = true;
   $('gate').hidden = true;
   $('exam-body').hidden = false;
@@ -655,6 +715,7 @@ function missingSims(){
   return SIMS.filter(function(s){ return s.items.some(function(i){ return !state.sims[s.id].placed[i.id]; }); });
 }
 function submitExam(){
+  if(!state.started) return;
   if(!state.started){ startExam(); return; }
   const miss = missingTheory();
   if(miss.length){
