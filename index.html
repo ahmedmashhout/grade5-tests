@@ -185,10 +185,10 @@
                     </div>
 
                     <div>
-                        <label for="student-class" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
-                            Class / Group <span class="ar-text text-slate-500 font-semibold">(الفصل)</span> <span class="text-rose-600">*</span>
+                        <label for="student-number" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+                            Student Number <span class="ar-text text-slate-500 font-semibold">(رقم الطالب)</span> <span class="text-rose-600">*</span>
                         </label>
-                        <input type="text" id="student-class" placeholder="e.g. 5/1 or 5/2"
+                        <input type="text" id="student-number" inputmode="numeric" autocomplete="off" placeholder="مثال: 12345 / e.g. 12345"
                             class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 outline-none transition font-semibold text-slate-800">
                     </div>
                 </div>
@@ -554,7 +554,7 @@
 
             <div class="p-6 sm:p-8 text-center">
                 <h3 id="res-student-name" class="text-2xl font-extrabold text-slate-900">Student Name</h3>
-                <p id="res-student-class" class="text-sm font-bold text-emerald-700 mt-0.5">Class</p>
+                <p id="res-student-number" class="text-sm font-bold text-emerald-700 mt-0.5">Class</p>
 
                 <!-- Score Box -->
                 <div class="max-w-md mx-auto my-6 bg-slate-50 border-2 border-emerald-200 rounded-2xl p-5 shadow-inner">
@@ -619,7 +619,7 @@
             actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeDewkmhUngyntqfBweRiSZJGhFvXK-GxI80iNbb1Izh_aaUg/formResponse",
             fields: {
                 studentName: "entry.151874635",
-                studentClass: "entry.1437957044",
+                studentNumber: "entry.1372358202",
                 totalScore: "entry.467006984"
             }
         };
@@ -1137,20 +1137,38 @@
         /* ============================================================================
          * Submit Exam & Send Score to Google Form
          * ============================================================================ */
-        function submitExam() {
+        /* Gate: student NUMBER is the sole linking basis; any non-empty name is accepted. */
+        const CHECKNUM_URL = "https://script.google.com/macros/s/AKfycbwdXZMzi5pAfxbH0uSDeOEho9fcmfru8nUW-KiOkhKH24bvqlQl4VcBGFTKwWONNIHg/exec";
+        let gateBusy = false;
+        function arDigitsToLatin(s) { return String(s||"").replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0)-0x0660)).replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0)-0x06F0)).replace(/\s+/g,""); }
+        async function checkNumberGate(num) {
+          try {
+            const res = await fetch(CHECKNUM_URL + "?action=checknum&num=" + encodeURIComponent(num), {cache:"no-store"});
+            const data = await res.json();
+            if (res.ok && data && data.ok === true && typeof data.found === "boolean") return {ok:true, found:data.found};
+            return {ok:false};
+          } catch(e) { return {ok:false}; }
+        }
+        async function submitExam() {
             const studentName = document.getElementById('student-name').value.trim();
-            const studentClass = document.getElementById('student-class').value.trim();
+            const studentClass = arDigitsToLatin(document.getElementById('student-number').value);
 
-            if (!studentName || !studentClass) {
+            if (!studentName || !/^\d{2,8}$/.test(studentClass)) {
                 playSound('error');
                 const infoCard = document.getElementById('student-info-card');
                 infoCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 if (!studentName) document.getElementById('student-name').focus();
-                else document.getElementById('student-class').focus();
+                else document.getElementById('student-number').focus();
 
                 showToast("Please enter Student Name and Class first!", "يرجى إدخال اسم الطالب والفصل أولاً!", true);
                 return;
             }
+
+            if (gateBusy) return; gateBusy = true;
+            let gateRes = await checkNumberGate(studentClass); if (!gateRes.ok) gateRes = await checkNumberGate(studentClass); gateBusy = false;
+            if (!gateRes.ok) { playSound('error'); showToast("Could not confirm your number, try again.", "مش عارفين نتأكد من رقمك دلوقتي. جرّب تاني بعد لحظة."); return; }
+            if (!gateRes.found) { playSound('error'); document.getElementById('student-number').focus(); showToast("This number is not on the teacher's list.", "الرقم ده مش موجود في قايمة الأستاذ. راجع رقمك أو اسأل أ. أحمد."); return; }
+            document.getElementById('student-number').value = studentClass;
 
             for (const q of tfQuestions) {
                 if (examState.tfAnswers[q.id] === undefined) {
@@ -1258,7 +1276,7 @@
             document.getElementById('result-screen').classList.remove('hidden');
 
             document.getElementById('res-student-name').textContent = studentName;
-            document.getElementById('res-student-class').textContent = `Class: ${studentClass}`;
+            document.getElementById('res-student-number').textContent = `Student Number: ${studentClass}`;
             document.getElementById('res-total-score').textContent = totalScore;
             document.getElementById('res-percentage').textContent = `Percentage: ${percentage}%`;
             document.getElementById('res-theory-score').textContent = `${theoryScore} / 10`;
@@ -1276,7 +1294,7 @@
             const statusBox = document.getElementById('gform-status-box');
             const params = new URLSearchParams();
             params.append(GOOGLE_FORM_CONFIG.fields.studentName, name);
-            params.append(GOOGLE_FORM_CONFIG.fields.studentClass, studentClass);
+            params.append(GOOGLE_FORM_CONFIG.fields.studentNumber, studentClass);
             params.append(GOOGLE_FORM_CONFIG.fields.totalScore, scoreSummary);
 
             const sendScore = function () {

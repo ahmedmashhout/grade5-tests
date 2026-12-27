@@ -126,16 +126,16 @@
               class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition text-sm sm:text-base font-medium" />
           </div>
           <div>
-            <label for="studentClass" class="block text-sm font-extrabold text-slate-800 mb-2">
-              Class / Group <span class="font-ar font-semibold text-slate-500">(الفصل)</span> <span class="text-rose-600">*</span>
+            <label for="studentNumber" class="block text-sm font-extrabold text-slate-800 mb-2">
+              Student Number <span class="font-ar font-semibold text-slate-500">(رقم الطالب)</span> <span class="text-rose-600">*</span>
             </label>
-            <input type="text" id="studentClass" placeholder="e.g. 5/1 or 5/2"
+            <input type="text" id="studentNumber" inputmode="numeric" autocomplete="off" placeholder="مثال: 12345 / e.g. 12345"
               class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition text-sm sm:text-base font-medium" />
           </div>
         </div>
 
         <div id="step1Error" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold">
-          Please enter both your full name and class before starting the exam. / من فضلك اكتب اسمك وفصلك أولاً للدخول إلى الامتحان.
+          Please enter your name and student number before starting the exam. / من فضلك اكتب اسمك ورقم الطالب أولاً للدخول إلى الامتحان.
         </div>
 
         <button type="button" onclick="startExam()"
@@ -152,7 +152,7 @@
       <div class="bg-[#131e32] border border-slate-700/80 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
         <div class="text-slate-300 font-semibold">Student: <span id="activeStudentName" class="text-white font-extrabold"></span></div>
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 font-bold">Class: <span id="activeStudentClass"></span></span>
+          <span class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 font-bold">Student Number: <span id="activeStudentNumber"></span></span>
           <button type="button" onclick="backToStep1()" class="text-slate-400 hover:text-white underline font-semibold cursor-pointer">Edit Info</button>
         </div>
       </div>
@@ -506,7 +506,7 @@
       <div class="p-6 sm:p-8 text-center space-y-6">
         <div>
           <h3 id="resStudentName" class="text-2xl sm:text-3xl font-extrabold text-slate-900"></h3>
-          <p class="text-emerald-700 font-extrabold text-sm sm:text-base mt-1">Class: <span id="resStudentClass"></span></p>
+          <p class="text-emerald-700 font-extrabold text-sm sm:text-base mt-1">Student Number: <span id="resStudentNumber"></span></p>
         </div>
 
         <div class="rounded-3xl border-2 border-emerald-200 bg-emerald-50/30 p-5 sm:p-6 space-y-4">
@@ -556,14 +556,14 @@
      * Google Forms Integration Configuration for Grade 5
      * Form: "Ict5 tests "  ->  responses sheet: "Ict5 tests  (الردود)" (tab: ردود النموذج 1)
      * Verified from the live form on 2026-12-16: published id, and the linked spreadsheet id
-     * inside the form editor data. Questions: Student Name, Class, Score.
+     * inside the form editor data. Questions: رقم الطالب, Student Name, Class, Score. Number entry mapping verified against the form.
      */
     const GOOGLE_FORM_CONFIG = {
       enabled: true,
       actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeDewkmhUngyntqfBweRiSZJGhFvXK-GxI80iNbb1Izh_aaUg/formResponse",
       entries: {
         studentName: "entry.151874635",
-        studentClass: "entry.1437957044",
+        studentNumber: "entry.1372358202",
         score: "entry.467006984"
       }
     };
@@ -573,20 +573,38 @@
 
     /* ---------------- Step 1 <-> Step 2 ---------------- */
 
-    function startExam() {
+    /* Gate: student NUMBER is the sole linking basis; any non-empty name is accepted. */
+    const CHECKNUM_URL = "https://script.google.com/macros/s/AKfycbwdXZMzi5pAfxbH0uSDeOEho9fcmfru8nUW-KiOkhKH24bvqlQl4VcBGFTKwWONNIHg/exec";
+    let gateBusy = false;
+    function arDigitsToLatin(s) { return String(s||"").replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0)-0x0660)).replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0)-0x06F0)).replace(/\s+/g,""); }
+    async function checkNumberGate(num) {
+      try {
+        const res = await fetch(CHECKNUM_URL + "?action=checknum&num=" + encodeURIComponent(num), {cache:"no-store"});
+        const data = await res.json();
+        if (res.ok && data && data.ok === true && typeof data.found === "boolean") return {ok:true, found:data.found};
+        return {ok:false};
+      } catch(e) { return {ok:false}; }
+    }
+    async function startExam() {
       try {
         const nameVal = document.getElementById("studentName").value.trim();
-        const classVal = document.getElementById("studentClass").value.trim();
+        const classVal = arDigitsToLatin(document.getElementById("studentNumber").value);
         const errorBox = document.getElementById("step1Error");
 
-        if (!nameVal || !classVal) {
+        if (!nameVal || !/^\d{2,8}$/.test(classVal)) {
           errorBox.classList.remove("hidden");
           return;
         }
 
+        if (gateBusy) return; gateBusy = true;
+        errorBox.textContent = "بيتحقق من رقمك… / Checking your number…"; errorBox.classList.remove("hidden");
+        let res = await checkNumberGate(classVal); if (!res.ok) res = await checkNumberGate(classVal); gateBusy = false;
+        if (!res.ok) { errorBox.textContent = "مش عارفين نتأكد من رقمك دلوقتي. جرّب تاني بعد لحظة. / Could not confirm your number, try again."; return; }
+        if (!res.found) { errorBox.textContent = "الرقم ده مش موجود في قايمة الأستاذ. راجع رقمك أو اسأل أ. أحمد. / This number is not on the teacher's list."; document.getElementById("studentNumber").focus(); return; }
+        document.getElementById("studentNumber").value = classVal;
         errorBox.classList.add("hidden");
         document.getElementById("activeStudentName").textContent = nameVal;
-        document.getElementById("activeStudentClass").textContent = classVal;
+        document.getElementById("activeStudentNumber").textContent = classVal;
 
         document.getElementById("step1Card").classList.add("hidden");
         document.getElementById("step2Exam").classList.remove("hidden");
@@ -813,7 +831,7 @@
       e.preventDefault();
       try {
         const studentName = document.getElementById("studentName").value.trim();
-        const studentClass = document.getElementById("studentClass").value.trim();
+        const studentClass = arDigitsToLatin(document.getElementById("studentNumber").value);
 
         const mcqKey = { q1: "a", q2: "b", q3: "a", q4: "a", q5: "b" };
         const tfKey = { q6: "T", q7: "F", q8: "T", q9: "F", q10: "T" };
@@ -841,7 +859,7 @@
         document.getElementById("progressCounter").textContent = TOTAL_STEPS + " / " + TOTAL_STEPS;
 
         document.getElementById("resStudentName").textContent = studentName;
-        document.getElementById("resStudentClass").textContent = studentClass;
+        document.getElementById("resStudentNumber").textContent = studentClass;
         document.getElementById("resScoreValue").textContent = totalScore;
         document.getElementById("resPercentage").textContent = percentage + "%";
         document.getElementById("resMcq").textContent = mcqScore + " / 5";
@@ -852,7 +870,7 @@
         if (GOOGLE_FORM_CONFIG.enabled) {
           const payload = new URLSearchParams();
           payload.append(GOOGLE_FORM_CONFIG.entries.studentName, studentName);
-          payload.append(GOOGLE_FORM_CONFIG.entries.studentClass, studentClass);
+          payload.append(GOOGLE_FORM_CONFIG.entries.studentNumber, studentClass);
           payload.append(
             GOOGLE_FORM_CONFIG.entries.score,
             totalScore + " / " + MAX_SCORE + " (" + percentage + "%) - Theory: " + theoryScore + "/10 | Create Folder: " + simAScore + "/5 | Folder Contents: " + simBScore + "/5"
